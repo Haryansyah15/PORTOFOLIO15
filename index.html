@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haryansyah Dwi Nugroho — Network & Cybersecurity Enthusiast</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111113;
+  --panel:#17171a;
+  --line:rgba(255,255,255,.08);
+  --txt:#e8e8e8;
+  --muted:#8a8a8f;
+  --accent:#e8e8e8;
+  --accent2:#7dd3fc;
+  --purple:#a78bfa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;
+  overflow-x:hidden;
+}
+/* ---------- GRID BACKGROUND ---------- */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 30%,black 30%,transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,black 30%,transparent 85%);
+}
+/* ---------- PRELOADER ---------- */
+#preloader{
+  position:fixed;inset:0;z-index:1000;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  transition:opacity .8s ease,visibility .8s;
+}
+#preloader.hide{opacity:0;visibility:hidden}
+.pre-icons{display:flex;gap:20px}
+.pre-icons span{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  animation:pulse 1.4s ease infinite;
+}
+.pre-icons span:nth-child(2){animation-delay:.2s}
+.pre-icons span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.12);opacity:1}}
+.pre-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(1.6rem,4.5vw,3rem);letter-spacing:-.02em;
+  text-align:center;min-height:1.2em;
+  color:#fff;
+}
+.pre-url{
+  font-size:.8rem;color:var(--muted);letter-spacing:.25em;text-transform:uppercase;
+  border:1px solid var(--line);padding:8px 18px;border-radius:999px;opacity:0;animation:fadeUp 1s .8s forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6vw;
+  background:rgba(10,10,10,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  transform:translateY(-100%);animation:navIn .8s 2.9s forwards;
+}
+@keyframes navIn{to{transform:translateY(0)}}
+.logo{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.05em;font-size:1rem;color:var(--txt)}
+.logo em{color:var(--accent2);font-style:normal}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:.08em;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;
+  background:var(--accent2);transition:width .3s;
+}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+.burger{display:none;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+/* ---------- SECTIONS ---------- */
+section{position:relative;z-index:1;padding:120px 6vw 80px;max-width:1240px;margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px}
+h1,h2{font-family:'Syne',sans-serif;letter-spacing:-.02em}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+/* ---------- HERO ---------- */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:140px}
+.hero-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;width:100%}
+.hero-title{
+  font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:800;line-height:1.02;margin-bottom:26px;
+}
+.hero-title .grad{
+  background:linear-gradient(120deg,#fff 20%,#7dd3fc 55%,#a78bfa 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.type-row{color:var(--muted);font-size:1rem;margin-bottom:22px;min-height:1.5em}
+.type-row b{color:var(--accent2);font-weight:500}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent2);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-desc{color:var(--muted);font-size:.92rem;line-height:1.75;max-width:520px;margin-bottom:30px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tag{
+  border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+  font-size:.75rem;letter-spacing:.06em;color:var(--txt);
+  transition:.3s;cursor:default;
+}
+.tag:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-3px)}
+.hero-links{font-size:.78rem;color:var(--muted);letter-spacing:.04em;line-height:2}
+.hero-links i{color:var(--accent2);font-style:normal;margin-right:8px}
+/* ID CARD */
+.card-stage{display:flex;justify-content:center;perspective:900px}
+/* ID CARD INTERAKTIF */
+.lanyard-zone{position:relative;width:min(340px,86vw);height:560px;user-select:none;-webkit-user-select:none}
+.rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.id-card{
+  position:absolute;left:50%;top:0;width:260px;margin-left:-130px;
+  transform-origin:50% 0;cursor:grab;touch-action:none;will-change:transform;
+}
+.id-card.grabbing{cursor:grabbing}
+.id-face{
+  width:100%;border-radius:16px;overflow:hidden;
+  background:#1a1a1d;border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px #1f1f23;
+}
+.id-clip{
+  position:absolute;top:-16px;left:50%;width:36px;height:26px;margin-left:-18px;z-index:2;
+  border-radius:7px 7px 4px 4px;background:linear-gradient(#e4e4e7,#71717a);
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+.id-clip::after{content:"";position:absolute;left:50%;top:7px;width:14px;height:5px;margin-left:-7px;border-radius:3px;background:#27272a}
+.id-photo{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top;filter:grayscale(60%) contrast(1.05)}
+.id-body{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.id-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.02em}
+.id-role{font-size:.68rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-top:5px}
+.scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  font-size:.68rem;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-cue::after{content:"";width:1px;height:42px;background:linear-gradient(var(--accent2),transparent);animation:cue 1.8s ease infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:center}
+.about-title{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;line-height:1.05;margin-bottom:26px}
+.about-desc{color:var(--muted);font-size:.92rem;line-height:1.8;margin-bottom:24px}
+.quote{
+  border-left:2px solid var(--purple);padding:12px 18px;
+  font-size:.9rem;font-style:italic;color:#c9c9cf;background:rgba(167,139,250,.06);
+  border-radius:0 10px 10px 0;margin-bottom:30px;
+}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;
+  font-size:.85rem;font-weight:500;text-decoration:none;transition:.3s;cursor:pointer;border:none;
+}
+.btn-solid{background:#f0f0f0;color:#0a0a0a}
+.btn-solid:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-2px)}
+.about-photo{
+  width:100%;max-width:320px;aspect-ratio:1;border-radius:50%;object-fit:cover;
+  border:1px solid var(--line);filter:grayscale(50%);
+  box-shadow:0 0 0 14px rgba(255,255,255,.03),0 30px 70px rgba(0,0,0,.5);
+  display:block;margin:0 auto;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
+.stat{
+  border:1px solid var(--line);border-radius:16px;padding:26px 22px;background:var(--panel);
+  transition:.35s;cursor:default;
+}
+.stat:hover{transform:translateY(-6px);border-color:rgba(125,211,252,.4)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent2)}
+.stat-lbl{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
+.stat-lbl span:last-child{transition:.3s;opacity:0}
+.stat:hover .stat-lbl span:last-child{opacity:1;color:var(--accent2)}
+/* ---------- PORTFOLIO ---------- */
+.section-head{text-align:center;margin-bottom:44px}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800}
+.section-head p{color:var(--muted);font-size:.88rem;margin-top:12px}
+.tabs{
+  display:flex;max-width:640px;margin:0 auto 44px;
+  border:1px solid var(--line);border-radius:999px;padding:5px;background:var(--panel);
+  position:relative;
+}
+.tab{
+  flex:1;text-align:center;padding:11px 0;font-size:.83rem;color:var(--muted);
+  cursor:pointer;border-radius:999px;transition:.35s;position:relative;z-index:1;background:none;border:none;
+}
+.tab.active{color:#0a0a0a;font-weight:600}
+.tab-glider{
+  position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);
+  background:#e8e8e8;border-radius:999px;transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:0;
+}
+.pane{display:none;animation:fadeUp .55s ease}
+.pane.show{display:block}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.proj-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:.4s;cursor:pointer;
+}
+.proj-card:hover{transform:translateY(-8px);border-color:rgba(125,211,252,.45);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.proj-thumb{height:160px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.proj-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.85))}
+.th1{background:radial-gradient(circle at 30% 30%,#164e63,#0a0a0a)}
+.th2{background:radial-gradient(circle at 70% 20%,#4c1d95,#0a0a0a)}
+.th3{background:radial-gradient(circle at 30% 70%,#14532d,#0a0a0a)}
+.th4{background:radial-gradient(circle at 70% 70%,#7c2d12,#0a0a0a)}
+.proj-body{padding:22px}
+.proj-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.02rem;margin-bottom:10px}
+.proj-desc{color:var(--muted);font-size:.82rem;line-height:1.65;margin-bottom:16px}
+.proj-meta{display:flex;justify-content:space-between;align-items:center}
+.proj-tag{font-size:.68rem;color:#5c5c63;letter-spacing:.08em}
+.details-btn{
+  font-size:.78rem;color:var(--txt);border:1px solid var(--line);border-radius:999px;
+  padding:8px 18px;background:#202024;cursor:pointer;transition:.3s;
+}
+.details-btn:hover{background:#e8e8e8;color:#0a0a0a}
+/* cert & stack */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.cert-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;
+  transition:.35s;position:relative;overflow:hidden;
+}
+.cert-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent2),var(--purple));
+}
+.cert-card:hover{transform:translateY(-6px)}
+.cert-org{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
+.cert-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin:12px 0 8px;line-height:1.4}
+.cert-year{font-size:.75rem;color:var(--muted)}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.stack-item{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;transition:.35s;
+}
+.stack-item:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(125,211,252,.4)}
+.stack-ico{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;
+}
+.stack-name{font-size:.8rem;color:var(--txt)}
+.stack-cat{font-size:.62rem;color:#5c5c63;letter-spacing:.15em;text-transform:uppercase}
+/* ---------- CERT PHOTO + LIGHTBOX ---------- */
+.cert-card{cursor:pointer}
+.cert-card:hover{border-color:rgba(125,211,252,.45);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.cert-thumb{
+  position:relative;margin:-26px -26px 20px;aspect-ratio:4/3;overflow:hidden;background:#101013;
+  border-bottom:1px solid var(--line);
+}
+.cert-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.cert-card:hover .cert-thumb img{transform:scale(1.06)}
+.cert-zoom{
+  position:absolute;right:12px;bottom:12px;font-size:.7rem;letter-spacing:.08em;
+  background:rgba(10,10,10,.75);backdrop-filter:blur(6px);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;opacity:0;transform:translateY(6px);transition:.3s;
+}
+.cert-card:hover .cert-zoom{opacity:1;transform:none}
+.cert-thumb.noimg img{display:none}
+.cert-thumb.noimg::before{
+  content:"Foto sertifikat belum ditambahkan";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;text-align:center;padding:20px;
+  color:#5c5c63;font-size:.75rem;letter-spacing:.06em;
+}
+#lightbox{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:5vh 5vw;
+}
+#lightbox.open{display:flex;animation:fadeUp .35s ease}
+#lbImg{max-width:min(1000px,92vw);max-height:78vh;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.7);background:#101013}
+#lbCap{color:var(--txt);font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;text-align:center}
+#lbClose{
+  position:absolute;top:22px;right:26px;width:42px;height:42px;border-radius:50%;
+  background:#17171a;border:1px solid var(--line);color:#fff;font-size:1.1rem;cursor:pointer;transition:.3s;
+}
+#lbClose:hover{background:#e8e8e8;color:#0a0a0a}
+/* ---------- PROJECT DETAIL OVERLAY ---------- */
+#overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:5vh 5vw;
+}
+#overlay.open{display:flex;animation:fadeUp .4s ease}
+.overlay-box{
+  background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:980px;width:100%;
+  max-height:90vh;overflow-y:auto;padding:44px;position:relative;
+}
+.back-btn{
+  background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:8px 20px;font-size:.8rem;cursor:pointer;margin-bottom:26px;transition:.3s;
+}
+.back-btn:hover{color:#fff;border-color:#fff}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.ov-title{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:800;margin-bottom:18px}
+.ov-desc{color:var(--muted);font-size:.9rem;line-height:1.8}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.75rem;color:var(--txt)}
+.ov-sub{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin:26px 0 14px;color:var(--accent2)}
+.ov-list{list-style:none}
+.ov-list li{color:var(--muted);font-size:.85rem;line-height:2}
+.ov-list li::before{content:"›";color:var(--accent2);margin-right:10px}
+.ov-visual{
+  border:1px solid var(--line);border-radius:16px;min-height:280px;display:flex;
+  align-items:center;justify-content:center;font-family:'Syne',sans-serif;
+  font-weight:800;font-size:1.6rem;text-align:center;padding:30px;
+}
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;
+}
+.panel h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.panel > p{color:var(--muted);font-size:.82rem;margin-bottom:24px}
+.field{position:relative;margin-bottom:16px}
+.field input,.field textarea{
+  width:100%;background:#101013;border:1px solid var(--line);border-radius:12px;
+  padding:15px 16px 15px 44px;color:var(--txt);font-size:.86rem;font-family:'Inter',sans-serif;
+  transition:.3s;resize:vertical;
+}
+.field textarea{min-height:110px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(125,211,252,.12)}
+.field .fi{position:absolute;left:16px;top:16px;color:#5c5c63;font-size:.85rem;pointer-events:none}
+.send-btn{width:100%;justify-content:center;margin-top:6px}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.social{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;
+  padding:13px 16px;text-decoration:none;color:var(--txt);transition:.3s;background:#101013;
+}
+.social:hover{transform:translateY(-3px);border-color:var(--accent2)}
+.social svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.social b{display:block;font-size:.82rem;font-weight:600}
+.social small{color:#5c5c63;font-size:.68rem}
+/* comments */
+.cmt-input{width:100%;background:#101013;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt);font-size:.86rem;margin-bottom:12px;font-family:'Inter',sans-serif;transition:.3s}
+.cmt-input:focus{outline:none;border-color:var(--accent2)}
+.cmt-list{margin-top:22px;display:flex;flex-direction:column;gap:12px;max-height:340px;overflow-y:auto}
+.cmt{
+  display:flex;gap:14px;padding:16px;border-radius:14px;background:#101013;border:1px solid var(--line);
+  animation:fadeUp .4s ease;
+}
+.cmt.pinned{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.07)}
+.cmt-ava{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:#fff;
+}
+.cmt-name{font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.pin-badge{font-size:.6rem;letter-spacing:.12em;color:var(--purple);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:2px 8px}
+.cmt-text{color:var(--muted);font-size:.83rem;margin-top:5px;line-height:1.6}
+/* toast */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);z-index:500;
+  background:#e8e8e8;color:#0a0a0a;padding:13px 26px;border-radius:999px;font-size:.83rem;font-weight:500;
+  transition:transform .45s cubic-bezier(.16,1,.3,1);box-shadow:0 18px 50px rgba(0,0,0,.5);
+}
+#toast.show{transform:translate(-50%,0)}
+footer{
+  position:relative;z-index:1;text-align:center;padding:44px 6vw;border-top:1px solid var(--line);
+  color:#5c5c63;font-size:.75rem;letter-spacing:.08em;
+}
+/* responsive */
+@media(max-width:900px){
+  .hero-wrap,.about-grid,.contact-grid,.ov-grid{grid-template-columns:1fr}
+  .card-stage{order:-1;margin-bottom:10px}
+  .stats{grid-template-columns:1fr 1fr}
+  .nav-links{
+    position:fixed;top:64px;right:0;flex-direction:column;background:#101013;
+    border:1px solid var(--line);border-radius:16px;padding:22px 30px;gap:18px;
+    transform:translateX(130%);transition:.4s;
+  }
+  .nav-links.open{transform:none}
+  .burger{display:block}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-icons">
+    <span>&#60;/&#62;</span>
+    <span>&#9786;</span>
+    <span>&#9741;</span>
+  </div>
+  <div class="pre-title"><span id="typePre"></span><span class="cursor"></span></div>
+  <div class="pre-url">www.hdnugroho.dev</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">hdnugroho<em>.dev</em></div>
+  <button class="burger" id="burger">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-wrap">
+    <div>
+      <div class="eyebrow rv">&#10022; Available for work</div>
+      <h1 class="hero-title rv">Network &amp;<br><span class="grad">Cybersecurity</span><br>Enthusiast</h1>
+      <div class="type-row rv">I am a <b><span id="typeRole"></span></b><span class="cursor"></span></div>
+      <p class="hero-desc rv">Mahasiswa Informatika Universitas Ahmad Dahlan yang bersemangat di bidang IT Infrastructure, Networking, dan Cybersecurity. Terbiasa mengonfigurasi topologi jaringan, menganalisis lalu lintas paket, hingga menguji keamanan sistem secara etis.</p>
+      <div class="tags rv">
+        <span class="tag">Networking</span><span class="tag">Cybersecurity</span>
+        <span class="tag">Cisco Packet Tracer</span><span class="tag">Linux</span><span class="tag">Figma</span>
+      </div>
+      <div class="hero-links rv">
+        <i>&#8594;</i> explore my work below<br>
+        <i>&#8594;</i> open to internship &amp; freelance opportunities
+      </div>
+    </div>
+    <div class="card-stage rv">
+      <div class="lanyard-zone" id="lanyardZone">
+        <svg class="rope" aria-hidden="true">
+          <path id="ropePath"  fill="none" stroke="#2c2c31" stroke-width="12"/>
+          <path id="ropePath2" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="2 7" opacity=".55"/>
+        </svg>
+        <div class="id-card" id="idCard">
+          <div class="id-clip"></div>
+          <div class="id-face">
+            <img class="id-photo" src="foto.jpeg" alt="Haryansyah Dwi Nugroho">
+            <div class="id-body">
+              <div class="id-name">Haryansyah Dwi Nugroho</div>
+              <div class="id-role">IT Infrastructure &bull; Security</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="eyebrow rv">About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-title rv">Haryansyah<br>Dwi Nugroho</h2>
+      <p class="about-desc rv">Mahasiswa S1 Informatika Universitas Ahmad Dahlan (semester 7) dengan ketertarikan kuat pada IT Infrastructure, Networking, dan Cybersecurity. Memiliki dasar akademik dan praktik melalui perkuliahan di bidang jaringan komputer, sistem operasi, kriptografi, dan keamanan siber — serta ingin mengembangkan kompetensi tersebut secara aplikatif melalui pengalaman kerja.</p>
+      <div class="quote rv">"Securing networks today, building reliable infrastructure tomorrow."</div>
+      <div class="btn-row rv">
+        <a class="btn btn-solid" href="#contact">&#8681;&nbsp; Download CV</a>
+        <a class="btn btn-ghost" href="#portfolio">&#8599;&nbsp; View Projects</a>
+      </div>
+    </div>
+    <img class="about-photo rv" src="foto.jpeg" alt="Foto Haryansyah">
+  </div>
+  <div class="stats">
+    <div class="stat rv"><div class="stat-num" data-count="4">0</div><div class="stat-lbl"><span>Projects</span><span>&#8599;</span></div></div>
+    <div class="stat rv"><div class="stat-num" data-count="9">0</div><div class="stat-lbl"><span>Certificates</span><span>&#8599;</span></div></div>
+    <div class="stat rv"><div class="stat-num" data-count="7">0</div><div class="stat-lbl"><span>Completed Works</span><span>&#8599;</span></div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-head rv">
+    <h2>Portfolio Showcase</h2>
+    <p>Explore my journey through projects, certifications, and technical expertise.</p>
+  </div>
+  <div class="tabs rv">
+    <div class="tab-glider" id="glider"></div>
+    <button class="tab active" data-pane="projects">Projects</button>
+    <button class="tab" data-pane="certs">Certificates</button>
+    <button class="tab" data-pane="stack">Tech Stack</button>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="pane show" id="pane-projects">
+    <div class="proj-grid">
+      <div class="proj-card rv" data-project="p1">
+        <div class="proj-thumb th1">Packet Tracer Lab</div>
+        <div class="proj-body">
+          <div class="proj-title">Simulasi Topologi Jaringan</div>
+          <div class="proj-desc">Konfigurasi dan simulasi topologi jaringan skala menengah — routing, switching, subnetting, dan pengujian konektivitas antar-segmen.</div>
+          <div class="proj-meta"><span class="proj-tag">No Link</span><button class="details-btn">Details &#8594;</button></div>
+        </div>
+      </div>
+      <div class="proj-card rv" data-project="p2">
+        <div class="proj-thumb th2">Villa Vanresink</div>
+        <div class="proj-body">
+          <div class="proj-title">Desain UI/UX Villa Vanresink</div>
+          <div class="proj-desc">Rancangan antarmuka website villa — proyek MPTI dengan fokus pada alur reservasi yang intuitif dan estetika visual modern.</div>
+          <div class="proj-meta"><span class="proj-tag">Figma</span><button class="details-btn">Details &#8594;</button></div>
+        </div>
+      </div>
+      <div class="proj-card rv" data-project="p3">
+        <div class="proj-thumb th3">BookStore Web</div>
+        <div class="proj-body">
+          <div class="proj-title">Website Cek Ketersediaan &amp; Pembelian Buku</div>
+          <div class="proj-desc">Proyek PKPL — aplikasi web untuk mengecek stok dan membeli buku online dengan arsitektur sederhana namun terstruktur.</div>
+          <div class="proj-meta"><span class="proj-tag">Web App</span><button class="details-btn">Details &#8594;</button></div>
+        </div>
+      </div>
+      <div class="proj-card rv" data-project="p4">
+        <div class="proj-thumb th4">Catering App</div>
+        <div class="proj-body">
+          <div class="proj-title">Aplikasi Catering Android</div>
+          <div class="proj-desc">Aplikasi mobile pemesanan catering berbasis Android Studio — latihan pengembangan aplikasi native dari nol.</div>
+          <div class="proj-meta"><span class="proj-tag">Android</span><button class="details-btn">Details &#8594;</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATES -->
+  <div class="pane" id="pane-certs">
+    <div class="cert-grid">
+      <div class="cert-card" data-img="sertifikat/p2k.jpeg" data-title="Program Pengenalan Kampus (P2K)">
+        <div class="cert-thumb"><img src="sertifikat/p2k.jpeg" alt="Sertifikat Program Pengenalan Kampus (P2K)" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">Universitas Ahmad Dahlan</div>
+        <div class="cert-name">Program Pengenalan Kampus (P2K)</div>
+        <div class="cert-year">2023</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/softskills.jpeg" data-title="Pelatihan Soft Skills Tahap 1">
+        <div class="cert-thumb"><img src="sertifikat/softskills.jpeg" alt="Sertifikat Pelatihan Soft Skills Tahap 1" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">Universitas Ahmad Dahlan</div>
+        <div class="cert-name">Pelatihan Soft Skills Tahap 1</div>
+        <div class="cert-year">2024</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/baitul-arqam.jpeg" data-title="Baitul Arqam">
+        <div class="cert-thumb"><img src="sertifikat/baitul-arqam.jpeg" alt="Sertifikat Baitul Arqam" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">Universitas Ahmad Dahlan</div>
+        <div class="cert-name">Baitul Arqam</div>
+        <div class="cert-year">2024</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/mendeley.png" data-title="Pelatihan Literasi Informasi: Pemanfaatan Aplikasi Mendeley">
+        <div class="cert-thumb"><img src="sertifikat/mendeley.png" alt="Sertifikat Pelatihan Literasi Informasi: Pemanfaatan Aplikasi Mendeley" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">Perpustakaan UAD</div>
+        <div class="cert-name">Pelatihan Literasi Informasi: Pemanfaatan Aplikasi Mendeley</div>
+        <div class="cert-year">2026</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/ifbc.jpeg" data-title="Studium Generale Young Entrepreneurs Leadership">
+        <div class="cert-thumb"><img src="sertifikat/ifbc.jpeg" alt="Sertifikat Studium Generale Young Entrepreneurs Leadership" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">IFBC Expo 2025</div>
+        <div class="cert-name">Studium Generale Young Entrepreneurs Leadership</div>
+        <div class="cert-year">2025</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/seminar-lingkungan.png" data-title="Seminar Lingkungan Hidup">
+        <div class="cert-thumb"><img src="sertifikat/seminar-lingkungan.png" alt="Sertifikat Seminar Lingkungan Hidup" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">GCC UAD</div>
+        <div class="cert-name">Seminar Lingkungan Hidup</div>
+        <div class="cert-year">2025</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/FUTSAL FKM.png" data-title="Peserta Turnamen Futsal, Gebyar FKM UAD 2026">
+        <div class="cert-thumb"><img src="sertifikat/FUTSAL FKM.png" alt="Sertifikat Peserta Turnamen Futsal, Gebyar FKM UAD 2026" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">Fakultas Kesehatan Masyarakat UAD</div>
+        <div class="cert-name">Peserta Turnamen Futsal, Gebyar FKM UAD 2026	</div>
+        <div class="cert-year">2026</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/MENARIK.jpeg" data-title="Staff Konsumsi, Menjalin Keakraban Informatika (MENARIK) Season 3">
+        <div class="cert-thumb"><img src="sertifikat/MENARIK.jpeg" alt="Sertifikat Staff Konsumsi, Menjalin Keakraban Informatika (MENARIK) Season 3" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">HMIF Universitas Ahmad Dahlan</div>
+        <div class="cert-name">Staff Konsumsi, Menjalin Keakraban Informatika (MENARIK) Season 3</div>
+        <div class="cert-year">2024</div>
+      </div>
+      <div class="cert-card" data-img="sertifikat/PES.jpeg" data-title="Juara 3 PES, Informatics Week 2024">
+        <div class="cert-thumb"><img src="sertifikat/PES.jpeg" alt="Sertifikat Juara 3 PES, Informatics Week 2024" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
+        <div class="cert-org">HMIF Universitas Ahmad Dahlan</div>
+        <div class="cert-name">Juara 3 PES, Informatics Week 2024</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+  </div>
+
+<!-- TECH STACK -->
+  <div class="pane" id="pane-stack">
+    <div class="stack-grid">
+      <div class="stack-item"><div class="stack-ico" style="background:#0b3d91">PT</div><div class="stack-name">Packet Tracer</div><div class="stack-cat">Networking</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#1a659e">Ws</div><div class="stack-name">Wireshark</div><div class="stack-cat">Networking</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#004578">Nm</div><div class="stack-name">Nmap</div><div class="stack-cat">Security</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#2a4d8f">Kali</div><div class="stack-name">Kali Linux</div><div class="stack-cat">Security</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#5b21b6">ZAP</div><div class="stack-name">OWASP ZAP</div><div class="stack-cat">Security</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#b07219">Jv</div><div class="stack-name">Java</div><div class="stack-cat">Programming</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#c9a227">JS</div><div class="stack-name">JavaScript</div><div class="stack-cat">Programming</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#e34f26">H5</div><div class="stack-name">HTML</div><div class="stack-cat">Web</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#1572b6">C3</div><div class="stack-name">CSS</div><div class="stack-cat">Web</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#a259ff">Fg</div><div class="stack-name">Figma</div><div class="stack-cat">Design</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#333">Git</div><div class="stack-name">Git / GitHub</div><div class="stack-cat">Tools</div></div>
+      <div class="stack-item"><div class="stack-ico" style="background:#0f766e">Ln</div><div class="stack-name">Linux &amp; Windows</div><div class="stack-cat">OS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT DETAIL OVERLAY -->
+<div id="overlay">
+  <div class="overlay-box">
+    <button class="back-btn" id="ovClose">&#8592; Back</button>
+    <div class="ov-grid">
+      <div>
+        <h2 class="ov-title" id="ovTitle"></h2>
+        <p class="ov-desc" id="ovDesc"></p>
+        <div class="chips" id="ovChips"></div>
+        <div class="ov-sub">Key Features</div>
+        <ul class="ov-list" id="ovFeatures"></ul>
+        <div class="ov-sub">Technologies Used</div>
+        <div class="chips" id="ovTech"></div>
+      </div>
+      <div class="ov-visual" id="ovVisual"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE LIGHTBOX -->
+<div id="lightbox">
+  <button id="lbClose" aria-label="Tutup">&#10005;</button>
+  <img id="lbImg" src="" alt="">
+  <div id="lbCap"></div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-head rv">
+    <h2>Contact Me</h2>
+    <p>Have something in mind? Send a message and let's connect.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="panel rv">
+      <h3>Hubungi Saya</h3>
+      <p>Feel free to reach out if you want to collaborate, discuss ideas, or simply say hello.</p>
+      <form id="msgForm">
+        <div class="field"><span class="fi">&#9786;</span><input type="text" placeholder="Your Name" required></div>
+        <div class="field"><span class="fi">&#9993;</span><input type="email" placeholder="Your Email" required></div>
+        <div class="field"><span class="fi">&#10077;</span><textarea placeholder="Your Message" required></textarea></div>
+        <button class="btn btn-solid send-btn" type="submit">&#8599;&nbsp; Send Message</button>
+      </form>
+      <div class="social-grid">
+        <a class="social" href="https://www.linkedin.com/in/haryansyah-dwi-nugroho-8a547638b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.52V23H.24V8.25zM8.34 8.25h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23H8.34V8.25z"/></svg><span><b>LinkedIn</b><small>@haryansyah</small></span></a>
+        <a class="social" href="https://instagram.com/hdnugroho15_?srtk=bHhsNmo1MHBxcTY1" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><span><b>Instagram</b><small>@haryansyah</small></span></a>
+        <a class="social" href="https://github.com/Haryansyah15" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg><span><b>GitHub</b><small>@haryansyah</small></span></a>
+        <a class="social" href="mailto:haryansyah290@gmail.com"><svg viewBox="0 0 24 24"><path d="M24 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 18.5v-13A2.5 2.5 0 0 1 2.5 3h19A2.5 2.5 0 0 1 24 5.5zm-2.4-.5L12 12 2.4 5h19.2zM2 7l8.5 6.3a2.5 2.5 0 0 0 3 0L22 7v11.5a.5.5 0 0 1-.5.5h-19a.5.5 0 0 1-.5-.5V7z"/></svg><span><b>Email</b><small>haryansyah290@gmail.com</small></span></a>
+      </div>
+    </div>
+    <div class="panel rv">
+      <h3>Comments</h3>
+      <p>Leave your thoughts here</p>
+      <form id="cmtForm">
+        <input class="cmt-input" id="cmtName" type="text" placeholder="Your Name" required>
+        <textarea class="cmt-input" id="cmtText" placeholder="Your Comment" required></textarea>
+        <button class="btn btn-solid send-btn" type="submit">Post Comment</button>
+      </form>
+      <div class="cmt-list" id="cmtList"></div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Haryansyah Dwi Nugroho &mdash; All rights reserved</footer>
+
+<div id="toast">Terima kasih! Pesan Anda terkirim.</div>
+
+<script>
+/* ================= PRELOADER ================= */
+(function(){
+  const txt = "Welcome to my\nPortfolio Website";
+  const el = document.getElementById('typePre');
+  let i = 0;
+  function tick(){
+    if(i <= txt.length){
+      el.innerHTML = txt.slice(0,i).replace(/\n/g,'<br>');
+      i++;
+      setTimeout(tick, 65);
+    } else {
+      setTimeout(()=>document.getElementById('preloader').classList.add('hide'), 900);
+    }
+  }
+  tick();
+})();
+
+/* ================= TYPING ROLE ================= */
+(function(){
+  const roles = ["Network Engineer","Cybersecurity Learner","IT Support Enthusiast","Frontend Hobbyist"];
+  const el = document.getElementById('typeRole');
+  let ri = 0, ci = 0, del = false;
+  (function loop(){
+    const word = roles[ri];
+    el.textContent = word.slice(0, ci);
+    if(!del && ci < word.length){ ci++; setTimeout(loop, 90); }
+    else if(!del){ del = true; setTimeout(loop, 1600); }
+    else if(ci > 0){ ci--; setTimeout(loop, 45); }
+    else { del = false; ri = (ri+1)%roles.length; setTimeout(loop, 350); }
+  })();
+})();
+
+/* ================= LANYARD PHYSICS ================= */
+(function(){
+  const zone = document.getElementById('lanyardZone');
+  const card = document.getElementById('idCard');
+  const rope = document.getElementById('ropePath');
+  const rope2 = document.getElementById('ropePath2');
+
+  const L = 190;          // panjang tali
+  const G = 0.7;          // gravitasi
+  const DAMP = 0.992;     // makin kecil = cepat berhenti
+  const MAXSTRETCH = L * 1.25;
+
+  let w = zone.clientWidth;
+  let x = w/2, y = L, px = x - 14, py = y - 6;
+  let ang = 0, av = 0;
+  let drag = false, ox = 0, oy = 0, tx = x, ty = y;
+
+  const pos = e => { const r = zone.getBoundingClientRect(); return {x:e.clientX - r.left, y:e.clientY - r.top}; };
+
+  card.addEventListener('pointerdown', e => {
+    drag = true; card.setPointerCapture(e.pointerId);
+    const p = pos(e); ox = x - p.x; oy = y - p.y; tx = x; ty = y;
+    card.classList.add('grabbing'); e.preventDefault();
+  });
+  card.addEventListener('pointermove', e => {
+    if(!drag) return;
+    const p = pos(e); tx = p.x + ox; ty = p.y + oy;
+  });
+  const release = () => { drag = false; card.classList.remove('grabbing'); };
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+
+  function step(){
+    const ax = w/2, ay = 0;
+    if(drag){
+      px = x; py = y;
+      x += (tx - x) * 0.35;
+      y += (ty - y) * 0.35;
+    } else {
+      let vx = (x - px) * DAMP, vy = (y - py) * DAMP;
+      vx = Math.max(-40, Math.min(40, vx));
+      vy = Math.max(-40, Math.min(40, vy));
+      px = x; py = y;
+      x += vx; y += vy + G;
+    }
+    let dx = x - ax, dy = y - ay, d = Math.hypot(dx, dy) || 1;
+    if(drag){
+      if(d > MAXSTRETCH){ x = ax + dx/d*MAXSTRETCH; y = ay + dy/d*MAXSTRETCH; }
+    } else if(d > L){
+      const pull = (d - L) * 0.3;
+      x -= dx/d * pull; y -= dy/d * pull;
+    }
+    const target = Math.atan2(x - ax, y - ay);
+    av += (target - ang) * 0.1; av *= 0.9; ang += av;
+  }
+
+  let last = performance.now(), acc = 0;
+  function frame(now){
+    acc += Math.min((now - last)/1000, 0.05); last = now;
+    w = zone.clientWidth;
+    while(acc >= 1/60){ step(); acc -= 1/60; }
+
+    const ax = w/2, ay = 0;
+    const d = Math.hypot(x - ax, y - ay);
+    card.style.transform = `translate(${x - ax}px, ${y}px) rotate(${ang}rad)`;
+    const slack = Math.max(0, L - d);
+    const cx = (ax + x)/2, cy = (ay + y)/2 + slack * 0.6;
+    const dstr = `M${ax} ${ay} Q${cx} ${cy} ${x} ${y}`;
+    rope.setAttribute('d', dstr); rope2.setAttribute('d', dstr);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ================= NAV / SCROLL SPY ================= */
+const navA = document.querySelectorAll('.nav-links a');
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', ()=> navLinks.classList.toggle('open'));
+navA.forEach(a => a.addEventListener('click', ()=> navLinks.classList.remove('open')));
+
+const sections = ['home','about','portfolio','contact'];
+window.addEventListener('scroll', ()=>{
+  let cur = 'home';
+  sections.forEach(id=>{
+    const s = document.getElementById(id);
+    if(s && window.scrollY >= s.offsetTop - 200) cur = id;
+  });
+  navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+});
+
+/* ================= REVEAL ================= */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ================= COUNTERS ================= */
+const cio = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count;
+    let v = 0;
+    const step = ()=>{ v++; el.textContent = v; if(v<end) setTimeout(step, 160); };
+    step();
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-num').forEach(el=>cio.observe(el));
+
+/* ================= TABS ================= */
+const tabs = document.querySelectorAll('.tab');
+const glider = document.getElementById('glider');
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  glider.style.transform = 'translateX('+(i*100)+'%)';
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('show'));
+  document.getElementById('pane-'+t.dataset.pane).classList.add('show');
+}));
+
+/* ================= PROJECT DETAIL ================= */
+const projects = {
+  p1:{title:"Simulasi Topologi Jaringan", grad:"linear-gradient(135deg,#164e63,#0a0a0a)",
+      desc:"Praktikum Komunikasi Data dan Jaringan Komputer — mengonfigurasi dan mensimulasikan topologi jaringan menggunakan Cisco Packet Tracer. Mencakup perencanaan IP addressing dan subnetting, konfigurasi routing statis & dinamis, VLAN dan trunking, serta verifikasi konektivitas end-to-end antar perangkat.",
+      features:["Perancangan topologi star & mesh multi-segmen","Konfigurasi router, switch, dan end devices","Subnetting VLSM dan IP addressing plan","Pengujian konektivitas dengan ping & traceroute","Troubleshooting menggunakan simulasi packet"],
+      tech:["Cisco Packet Tracer","IP Addressing","Subnetting","Routing & Switching"]},
+  p2:{title:"Desain UI/UX Villa Vanresink", grad:"linear-gradient(135deg,#4c1d95,#0a0a0a)",
+      desc:"Proyek Metode Pengembangan Teknologi Informasi (MPTI) — perancangan antarmuka website villa dengan pendekatan user-centered design. Dimulai dari riset kebutuhan pengguna, wireframe, hingga high-fidelity prototype yang siap diimplementasikan.",
+      features:["User flow & wireframe reservasi villa","High-fidelity prototype di Figma","Design system dengan konsistensi tipografi & warna","Prototype interaktif untuk usability testing"],
+      tech:["Figma","UI/UX Design","Prototyping","Design System"]},
+  p3:{title:"Website Cek Ketersediaan & Pembelian Buku", grad:"linear-gradient(135deg,#14532d,#0a0a0a)",
+      desc:"Proyek PKPL — aplikasi web yang memungkinkan pengguna mengecek ketersediaan stok buku dan melakukan pemesanan secara online. Dibangun dengan perhatian pada struktur kode yang rapi dan alur pengguna yang sederhana.",
+      features:["Pencarian dan filter katalog buku","Cek ketersediaan stok real-time","Keranjang & alur pemesanan sederhana","Halaman admin untuk kelola data buku"],
+      tech:["HTML","CSS","JavaScript","Java","Git/GitHub"]},
+  p4:{title:"Aplikasi Catering Android", grad:"linear-gradient(135deg,#7c2d12,#0a0a0a)",
+      desc:"Proyek Pemrograman Mobile — aplikasi pemesanan catering berbasis Android yang dikembangkan di Android Studio. Latihan membangun aplikasi native dengan manajemen state, navigasi antar-halaman, dan interaksi dengan data lokal.",
+      features:["Katalog menu catering dengan gambar","Keranjang pesanan & ringkasan pemesanan","Form pemesanan dengan validasi input","Navigasi multi-halaman (Activity/Fragment)"],
+      tech:["Android Studio","Java","XML Layout","SQLite"]}
+};
+const overlay = document.getElementById('overlay');
+document.querySelectorAll('.proj-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const p = projects[card.dataset.project];
+    document.getElementById('ovTitle').textContent = p.title;
+    document.getElementById('ovDesc').textContent = p.desc;
+    document.getElementById('ovFeatures').innerHTML = p.features.map(f=>'<li>'+f+'</li>').join('');
+    document.getElementById('ovTech').innerHTML = p.tech.map(t=>'<span class="chip">'+t+'</span>').join('');
+    const vis = document.getElementById('ovVisual');
+    vis.style.background = p.grad;
+    vis.textContent = p.title;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+document.getElementById('ovClose').addEventListener('click', closeOv);
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeOv(); });
+function closeOv(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+
+/* ================= COMMENTS (localStorage) ================= */
+const CKEY = 'haryan_comments';
+const seed = [
+  {name:"Haryansyah D N", text:"Terima kasih sudah mampir — silakan tinggalkan pesan ya!", pinned:true},
+  {name:"rifqi", text:"keren desainnya"},
+  {name:"kyy", text:"hi!"},
+  {name:"kyy", text:"hii"}
+];
+function getCmts(){
+  try{ return JSON.parse(localStorage.getItem(CKEY)) || seed; }
+  catch(e){ return seed; }
+}
+function renderCmts(){
+  const list = document.getElementById('cmtList');
+  const cmts = getCmts().slice().reverse();
+  const colors = ['#0e7490','#6d28d9','#b45309','#15803d','#be123c','#1d4ed8'];
+  list.innerHTML = cmts.map((c,i)=>{
+    const col = colors[(c.name.charCodeAt(0)+i)%colors.length];
+    return '<div class="cmt'+(c.pinned?' pinned':'')+'">'+
+      '<div class="cmt-ava" style="background:'+col+'">'+c.name.charAt(0).toUpperCase()+'</div>'+
+      '<div><div class="cmt-name">'+esc(c.name)+
+      (c.pinned?' <span class="pin-badge">&#9873; PINNED</span>':'')+
+      '</div><div class="cmt-text">'+esc(c.text)+'</div></div></div>';
+  }).join('');
+}
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+renderCmts();
+document.getElementById('cmtForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n = document.getElementById('cmtName').value.trim();
+  const t = document.getElementById('cmtText').value.trim();
+  if(!n||!t) return;
+  const cmts = getCmts(); cmts.push({name:n,text:t});
+  try{ localStorage.setItem(CKEY, JSON.stringify(cmts)); }catch(err){}
+  renderCmts();
+  e.target.reset();
+  toast('Komentar berhasil diposting!');
+});
+
+/* ================= CONTACT FORM + TOAST ================= */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+document.getElementById('msgForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  e.target.reset();
+  toast('Terima kasih! Pesan Anda terkirim.');
+});
+
+/* ================= CERTIFICATE LIGHTBOX ================= */
+(function(){
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  const cap = document.getElementById('lbCap');
+  function open(src, title){
+    img.src = src; img.alt = 'Sertifikat ' + title; cap.textContent = title;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.cert-card').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      if(c.querySelector('.cert-thumb.noimg')){ toast('Foto sertifikat belum ditambahkan'); return; }
+      open(c.dataset.img, c.dataset.title);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  lb.addEventListener('click', e=>{ if(e.target === lb) close(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') close(); });
+})();
+
+/* esc key closes overlay */
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeOv(); });
+</script>
+</body>
+</html>
