@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portofolio Haryansyah Dwi Nugroho — Mahasiswa Informatika Universitas Ahmad Dahlan yang berfokus pada IT Infrastructure, Networking, dan Cybersecurity.">
+<meta property="og:title" content="Haryansyah Dwi Nugroho — Network & Cybersecurity Enthusiast">
+<meta property="og:description" content="Mahasiswa Informatika UAD dengan ketertarikan pada IT Infrastructure, Networking, dan Cybersecurity.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hdnugroho.vercel.app/">
+<meta property="og:image" content="https://hdnugroho.vercel.app/foto.jpeg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%237dd3fc'%3EHD%3C/text%3E%3C/svg%3E">
 <title>Haryansyah Dwi Nugroho — Network & Cybersecurity Enthusiast</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -69,9 +76,9 @@ nav{
   padding:18px 6vw;
   background:rgba(10,10,10,.72);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
-  transform:translateY(-100%);animation:navIn .8s 2.9s forwards;
+  transform:translateY(-100%);transition:transform .7s cubic-bezier(.16,1,.3,1);
 }
-@keyframes navIn{to{transform:translateY(0)}}
+body.ready nav{transform:translateY(0)}
 .logo{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.05em;font-size:1rem;color:var(--txt)}
 .logo em{color:var(--accent2);font-style:normal}
 .nav-links{display:flex;gap:34px;list-style:none}
@@ -203,23 +210,131 @@ h1,h2{font-family:'Syne',sans-serif;letter-spacing:-.02em}
 }
 .pane{display:none;animation:fadeUp .55s ease}
 .pane.show{display:block}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .proj-card{
   background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  transition:.4s;cursor:pointer;
+  transition:.4s;cursor:pointer;display:flex;flex-direction:column;
 }
 .proj-card:hover{transform:translateY(-8px);border-color:rgba(125,211,252,.45);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.proj-thumb{height:160px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
-.proj-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.85))}
-.th1{background:radial-gradient(circle at 30% 30%,#164e63,#0a0a0a)}
-.th2{background:radial-gradient(circle at 70% 20%,#4c1d95,#0a0a0a)}
-.th3{background:radial-gradient(circle at 30% 70%,#14532d,#0a0a0a)}
-.th4{background:radial-gradient(circle at 70% 70%,#7c2d12,#0a0a0a)}
-.proj-body{padding:22px}
-.proj-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.02rem;margin-bottom:10px}
-.proj-desc{color:var(--muted);font-size:.82rem;line-height:1.65;margin-bottom:16px}
-.proj-meta{display:flex;justify-content:space-between;align-items:center}
-.proj-tag{font-size:.68rem;color:#5c5c63;letter-spacing:.08em}
+.proj-thumb{
+  height:210px;position:relative;overflow:hidden;padding:16px;
+  display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);
+}
+.proj-thumb::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 65%,rgba(10,10,10,.55));
+}
+.th1{background:radial-gradient(circle at 25% 20%,rgba(14,116,144,.38),#0c0d11 72%)}
+.th2{background:radial-gradient(circle at 75% 20%,rgba(109,40,217,.38),#0c0d11 72%)}
+.th3{background:radial-gradient(circle at 25% 80%,rgba(21,128,61,.34),#0c0d11 72%)}
+.th4{background:radial-gradient(circle at 75% 25%,rgba(194,65,12,.36),#0c0d11 72%)}
+.mock-win{
+  position:relative;z-index:1;width:100%;height:100%;
+  background:rgba(16,16,20,.88);border:1px solid rgba(255,255,255,.11);
+  border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 14px 36px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.proj-card:hover .mock-win,.proj-card:hover .mock-phone{transform:translateY(-4px) scale(1.02)}
+.mock-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 11px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:.63rem;color:#9ca3af;
+}
+.mock-dots{display:flex;gap:4px}
+.mock-dots i{width:6px;height:6px;border-radius:50%;display:block;font-style:normal}
+.mock-pill{
+  padding:2px 7px;border-radius:999px;font-size:.58rem;font-weight:600;
+  background:rgba(125,211,252,.12);color:#7dd3fc;border:1px solid rgba(125,211,252,.28);
+}
+.mock-pill.ok{background:rgba(74,222,128,.12);color:#4ade80;border-color:rgba(74,222,128,.28)}
+.mock-pill.purp{background:rgba(167,139,250,.14);color:#c4b5fd;border-color:rgba(167,139,250,.32)}
+/* P1 Topology */
+.topo-svg{width:100%;flex:1;display:block}
+.pkt-line{stroke-dasharray:4 4;animation:pktFlow 1.6s linear infinite}
+@keyframes pktFlow{to{stroke-dashoffset:-16}}
+.term-bar{
+  padding:5px 10px;background:#090a0d;border-top:1px solid rgba(255,255,255,.07);
+  font-family:ui-monospace,Consolas,monospace;font-size:.6rem;color:#7dd3fc;
+  display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden;
+}
+.term-bar span:last-child{color:#4ade80}
+/* P2 Figma Villa */
+.figma-canvas{
+  flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;position:relative;
+  background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:12px 12px;
+}
+.figma-artboard{
+  flex:1;border:1px solid rgba(167,139,250,.48);border-radius:8px;overflow:hidden;
+  background:linear-gradient(155deg,#2e1065,#18181b 70%);padding:8px 10px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;
+}
+.fa-nav{display:flex;justify-content:space-between;align-items:center;font-size:.56rem;color:#e4e4e7}
+.fa-nav b{letter-spacing:.12em;color:#ddd6fe}
+.fa-hero{margin:4px 0}
+.fa-hero strong{display:block;font-family:'Syne',sans-serif;font-size:.82rem;color:#fff;line-height:1.15}
+.fa-hero small{font-size:.56rem;color:#c4b5fd}
+.fa-book{
+  display:grid;grid-template-columns:1fr 1fr auto;gap:5px;align-items:center;
+  background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);
+  border-radius:7px;padding:5px 7px;font-size:.54rem;color:#d4d4d8;
+}
+.fa-btn{background:#a78bfa;color:#0a0a0a;font-weight:700;padding:3px 8px;border-radius:5px}
+.figma-tag{
+  position:absolute;right:12px;bottom:10px;background:#8b5cf6;color:#fff;
+  font-size:.55rem;font-weight:700;padding:2px 7px;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+/* P3 Bookstore */
+.bs-body{flex:1;padding:9px 11px;display:flex;flex-direction:column;gap:8px}
+.bs-search{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#0a0b0f;border:1px solid rgba(255,255,255,.09);border-radius:7px;
+  padding:5px 9px;font-size:.58rem;color:#71717a;
+}
+.bs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1}
+.bs-book{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:7px;
+  padding:7px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.bs-cover{height:26px;border-radius:4px;margin-bottom:5px;display:flex;align-items:flex-end;padding:3px 5px;font-size:.5rem;font-weight:700;color:#fff}
+.bs-name{font-size:.56rem;font-weight:600;color:#e4e4e7;line-height:1.25}
+.bs-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:.52rem}
+.bs-stock{color:#4ade80;font-weight:600}
+.bs-buy{background:#166534;color:#dcfce7;padding:1px 5px;border-radius:4px}
+/* P4 Android Phone */
+.mock-phone{
+  position:relative;z-index:1;width:162px;height:100%;background:#0c0c10;
+  border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:7px 8px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 16px 38px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-size:.52rem;color:#a1a1aa;padding:0 2px}
+.ph-notch{width:34px;height:4px;border-radius:999px;background:#27272a}
+.ph-head{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:.6rem;font-weight:700;color:#fff}
+.ph-head span{font-size:.5rem;background:rgba(251,146,60,.16);color:#fdba74;padding:1px 6px;border-radius:999px}
+.ph-list{display:flex;flex-direction:column;gap:5px;margin:4px 0}
+.ph-row{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  border-radius:7px;padding:5px 7px;
+}
+.ph-row b{display:block;font-size:.55rem;color:#f4f4f5}
+.ph-row small{font-size:.5rem;color:#fdba74}
+.ph-add{background:#ea580c;color:#fff;font-size:.52rem;font-weight:700;padding:2px 6px;border-radius:5px}
+.ph-nav{
+  display:flex;justify-content:space-around;padding-top:4px;border-top:1px solid rgba(255,255,255,.08);
+  font-size:.5rem;color:#71717a;
+}
+.ph-nav b{color:#fb923c}
+.proj-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.proj-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.proj-desc{color:var(--muted);font-size:.82rem;line-height:1.65;margin-bottom:14px}
+.proj-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.proj-chip{
+  font-size:.66rem;color:#a1a1aa;background:#111114;border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;
+}
+.proj-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.proj-tag{font-size:.7rem;color:var(--accent2);letter-spacing:.06em;font-weight:500}
 .details-btn{
   font-size:.78rem;color:var(--txt);border:1px solid var(--line);border-radius:999px;
   padding:8px 18px;background:#202024;cursor:pointer;transition:.3s;
@@ -239,18 +354,48 @@ h1,h2{font-family:'Syne',sans-serif;letter-spacing:-.02em}
 .cert-org{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
 .cert-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin:12px 0 8px;line-height:1.4}
 .cert-year{font-size:.75rem;color:var(--muted)}
-.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.stack-filters{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px;
+}
+.stack-filter{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-size:.76rem;font-weight:500;
+  cursor:pointer;transition:.25s;
+}
+.stack-filter:hover{color:var(--txt);border-color:rgba(125,211,252,.4)}
+.stack-filter.active{
+  background:rgba(125,211,252,.12);color:var(--accent2);border-color:rgba(125,211,252,.5);
+}
+.stack-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .stack-item{
-  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 12px;
-  display:flex;flex-direction:column;align-items:center;gap:14px;transition:.35s;
+  --glow:rgba(125,211,252,.22);
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;
+  display:flex;flex-direction:column;gap:12px;transition:.35s cubic-bezier(.16,1,.3,1);
+  position:relative;overflow:hidden;
 }
-.stack-item:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(125,211,252,.4)}
+.stack-item::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;
+  background:radial-gradient(circle at 20% 15%,var(--glow),transparent 65%);
+}
+.stack-item:hover{transform:translateY(-6px);border-color:rgba(125,211,252,.45);box-shadow:0 18px 45px rgba(0,0,0,.45)}
+.stack-item:hover::before{opacity:1}
+.stack-item.hidden{display:none}
+.stack-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
 .stack-ico{
-  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;
+  width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);flex-shrink:0;
 }
-.stack-name{font-size:.8rem;color:var(--txt)}
-.stack-cat{font-size:.62rem;color:#5c5c63;letter-spacing:.15em;text-transform:uppercase}
+.stack-ico svg{width:22px;height:22px;display:block}
+.stack-cat{
+  font-size:.6rem;color:#a1a1aa;letter-spacing:.12em;text-transform:uppercase;
+  background:#101014;border:1px solid var(--line);padding:4px 9px;border-radius:999px;
+}
+.stack-info{position:relative;z-index:1}
+.stack-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:#fff;margin-bottom:4px}
+.stack-note{font-size:.75rem;color:var(--muted);line-height:1.45}
+@media(max-width:1024px){.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stack-grid{grid-template-columns:1fr}}
 /* ---------- CERT PHOTO + LIGHTBOX ---------- */
 .cert-card{cursor:pointer}
 .cert-card:hover{border-color:rgba(125,211,252,.45);box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -309,10 +454,11 @@ h1,h2{font-family:'Syne',sans-serif;letter-spacing:-.02em}
 .ov-list li{color:var(--muted);font-size:.85rem;line-height:2}
 .ov-list li::before{content:"›";color:var(--accent2);margin-right:10px}
 .ov-visual{
-  border:1px solid var(--line);border-radius:16px;min-height:280px;display:flex;
-  align-items:center;justify-content:center;font-family:'Syne',sans-serif;
-  font-weight:800;font-size:1.6rem;text-align:center;padding:30px;
+  border:1px solid var(--line);border-radius:16px;min-height:300px;display:flex;
+  align-items:center;justify-content:center;padding:22px;position:relative;overflow:hidden;
 }
+.ov-visual .mock-win{height:260px}
+.ov-visual .mock-phone{width:190px;height:270px;padding:10px}
 /* ---------- CONTACT ---------- */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .panel{
@@ -330,7 +476,29 @@ h1,h2{font-family:'Syne',sans-serif;letter-spacing:-.02em}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(125,211,252,.12)}
 .field .fi{position:absolute;left:16px;top:16px;color:#5c5c63;font-size:.85rem;pointer-events:none}
 .send-btn{width:100%;justify-content:center;margin-top:6px}
-.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.send-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.connect-panel{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  padding:7px 14px;border-radius:999px;font-size:.74rem;letter-spacing:.04em;
+  background:rgba(125,211,252,.08);border:1px solid rgba(125,211,252,.25);color:var(--accent2);
+  margin-bottom:14px;
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.info-list{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.info-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 16px;border-radius:12px;background:#101013;border:1px solid var(--line);
+  font-size:.82rem;color:var(--muted);
+}
+.info-row b{color:var(--txt);font-weight:500}
+.copy-btn{
+  background:#1f1f24;border:1px solid var(--line);color:var(--txt);border-radius:8px;
+  padding:6px 12px;font-size:.72rem;cursor:pointer;transition:.25s;flex-shrink:0;
+}
+.copy-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+.form-hint{font-size:.74rem;color:#6e6e77;margin-top:12px;line-height:1.6}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .social{
   display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;
   padding:13px 16px;text-decoration:none;color:var(--txt);transition:.3s;background:#101013;
@@ -338,23 +506,7 @@ h1,h2{font-family:'Syne',sans-serif;letter-spacing:-.02em}
 .social:hover{transform:translateY(-3px);border-color:var(--accent2)}
 .social svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
 .social b{display:block;font-size:.82rem;font-weight:600}
-.social small{color:#5c5c63;font-size:.68rem}
-/* comments */
-.cmt-input{width:100%;background:#101013;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt);font-size:.86rem;margin-bottom:12px;font-family:'Inter',sans-serif;transition:.3s}
-.cmt-input:focus{outline:none;border-color:var(--accent2)}
-.cmt-list{margin-top:22px;display:flex;flex-direction:column;gap:12px;max-height:340px;overflow-y:auto}
-.cmt{
-  display:flex;gap:14px;padding:16px;border-radius:14px;background:#101013;border:1px solid var(--line);
-  animation:fadeUp .4s ease;
-}
-.cmt.pinned{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.07)}
-.cmt-ava{
-  width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:#fff;
-}
-.cmt-name{font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px}
-.pin-badge{font-size:.6rem;letter-spacing:.12em;color:var(--purple);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:2px 8px}
-.cmt-text{color:var(--muted);font-size:.83rem;margin-top:5px;line-height:1.6}
+.social small{color:#5c5c63;font-size:.68rem;word-break:break-all}
 /* toast */
 #toast{
   position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);z-index:500;
@@ -368,9 +520,11 @@ footer{
 }
 /* responsive */
 @media(max-width:900px){
-  .hero-wrap,.about-grid,.contact-grid,.ov-grid{grid-template-columns:1fr}
+  .hero-wrap,.about-grid,.contact-grid,.ov-grid,.proj-grid{grid-template-columns:1fr}
   .card-stage{order:-1;margin-bottom:10px}
   .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:1 / -1}
+  .social-grid{grid-template-columns:1fr}
   .nav-links{
     position:fixed;top:64px;right:0;flex-direction:column;background:#101013;
     border:1px solid var(--line);border-radius:16px;padding:22px 30px;gap:18px;
@@ -380,7 +534,6 @@ footer{
   .burger{display:block}
 }
 </style>
-<base target="_blank">
 </head>
 <body>
 
@@ -457,7 +610,7 @@ footer{
       <p class="about-desc rv">Mahasiswa S1 Informatika Universitas Ahmad Dahlan (semester 7) dengan ketertarikan kuat pada IT Infrastructure, Networking, dan Cybersecurity. Memiliki dasar akademik dan praktik melalui perkuliahan di bidang jaringan komputer, sistem operasi, kriptografi, dan keamanan siber — serta ingin mengembangkan kompetensi tersebut secara aplikatif melalui pengalaman kerja.</p>
       <div class="quote rv">"Securing networks today, building reliable infrastructure tomorrow."</div>
       <div class="btn-row rv">
-        <a class="btn btn-solid" href="#contact">&#8681;&nbsp; Download CV</a>
+        <a class="btn btn-solid" href="cv.html">&#8681;&nbsp; Download CV</a>
         <a class="btn btn-ghost" href="#portfolio">&#8599;&nbsp; View Projects</a>
       </div>
     </div>
@@ -486,36 +639,160 @@ footer{
   <!-- PROJECTS -->
   <div class="pane show" id="pane-projects">
     <div class="proj-grid">
+      <!-- PROJECT 1 -->
       <div class="proj-card rv" data-project="p1">
-        <div class="proj-thumb th1">Packet Tracer Lab</div>
+        <div class="proj-thumb th1">
+          <div class="mock-win">
+            <div class="mock-bar">
+              <div class="mock-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+              <span>Packet Tracer &bull; vlan_lab.pkt</span>
+              <span class="mock-pill ok">6/6 UP</span>
+            </div>
+            <svg class="topo-svg" viewBox="0 0 320 120" aria-hidden="true">
+              <line class="pkt-line" x1="160" y1="28" x2="84" y2="68" stroke="#38bdf8" stroke-width="1.6"/>
+              <line class="pkt-line" x1="160" y1="28" x2="236" y2="68" stroke="#a78bfa" stroke-width="1.6"/>
+              <line x1="84" y1="74" x2="44" y2="102" stroke="#334155" stroke-width="1.5"/>
+              <line x1="84" y1="74" x2="122" y2="102" stroke="#334155" stroke-width="1.5"/>
+              <line x1="236" y1="74" x2="200" y2="102" stroke="#334155" stroke-width="1.5"/>
+              <line x1="236" y1="74" x2="276" y2="102" stroke="#334155" stroke-width="1.5"/>
+              <circle cx="160" cy="24" r="13" fill="#0e7490" stroke="#7dd3fc" stroke-width="1.5"/>
+              <text x="160" y="27" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Inter,sans-serif" font-weight="700">R1</text>
+              <rect x="64" y="61" width="40" height="16" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+              <text x="84" y="71.5" text-anchor="middle" fill="#7dd3fc" font-size="6.5" font-family="Inter,sans-serif" font-weight="700">SW-10</text>
+              <rect x="216" y="61" width="40" height="16" rx="4" fill="#1e293b" stroke="#a78bfa" stroke-width="1.2"/>
+              <text x="236" y="71.5" text-anchor="middle" fill="#c4b5fd" font-size="6.5" font-family="Inter,sans-serif" font-weight="700">SW-20</text>
+              <rect x="28" y="98" width="32" height="14" rx="3" fill="#111827" stroke="#475569"/><text x="44" y="107.5" text-anchor="middle" fill="#cbd5e1" font-size="6">PC-01</text>
+              <rect x="106" y="98" width="32" height="14" rx="3" fill="#111827" stroke="#475569"/><text x="122" y="107.5" text-anchor="middle" fill="#cbd5e1" font-size="6">PC-02</text>
+              <rect x="184" y="98" width="32" height="14" rx="3" fill="#111827" stroke="#475569"/><text x="200" y="107.5" text-anchor="middle" fill="#cbd5e1" font-size="6">PC-03</text>
+              <rect x="258" y="98" width="36" height="14" rx="3" fill="#0f172a" stroke="#4ade80"/><text x="276" y="107.5" text-anchor="middle" fill="#4ade80" font-size="6">SRV</text>
+            </svg>
+            <div class="term-bar">
+              <span>$ ping 192.168.10.2</span>
+              <span>Reply: 1ms TTL=64</span>
+            </div>
+          </div>
+        </div>
         <div class="proj-body">
           <div class="proj-title">Simulasi Topologi Jaringan</div>
           <div class="proj-desc">Konfigurasi dan simulasi topologi jaringan skala menengah — routing, switching, subnetting, dan pengujian konektivitas antar-segmen.</div>
-          <div class="proj-meta"><span class="proj-tag">No Link</span><button class="details-btn">Details &#8594;</button></div>
+          <div class="proj-chips">
+            <span class="proj-chip">Packet Tracer</span><span class="proj-chip">VLSM</span><span class="proj-chip">VLAN &amp; Routing</span>
+          </div>
+          <div class="proj-meta"><span class="proj-tag">Lab Simulation</span><button class="details-btn">Details &#8594;</button></div>
         </div>
       </div>
+
+      <!-- PROJECT 2 -->
       <div class="proj-card rv" data-project="p2">
-        <div class="proj-thumb th2">Villa Vanresink</div>
+        <div class="proj-thumb th2">
+          <div class="mock-win">
+            <div class="mock-bar">
+              <div class="mock-dots"><i style="background:#a78bfa"></i><i style="background:#7dd3fc"></i></div>
+              <span>Figma &bull; Desktop Prototype</span>
+              <span class="mock-pill purp">1440 &times; 900</span>
+            </div>
+            <div class="figma-canvas">
+              <div class="figma-artboard">
+                <div class="fa-nav"><b>VANRESINK</b><span>Rooms &bull; Gallery &bull; Contact</span></div>
+                <div class="fa-hero">
+                  <strong>Private Luxury Villa</strong>
+                  <small>Seamless booking experience &amp; modern editorial UI</small>
+                </div>
+                <div class="fa-book">
+                  <span>Check-in &bull; 24 Des</span>
+                  <span>2 Guests</span>
+                  <span class="fa-btn">Reserve</span>
+                </div>
+              </div>
+              <span class="figma-tag">UI Prototype</span>
+            </div>
+          </div>
+        </div>
         <div class="proj-body">
           <div class="proj-title">Desain UI/UX Villa Vanresink</div>
           <div class="proj-desc">Rancangan antarmuka website villa — proyek MPTI dengan fokus pada alur reservasi yang intuitif dan estetika visual modern.</div>
-          <div class="proj-meta"><span class="proj-tag">Figma</span><button class="details-btn">Details &#8594;</button></div>
+          <div class="proj-chips">
+            <span class="proj-chip">Figma</span><span class="proj-chip">Wireframe</span><span class="proj-chip">Design System</span>
+          </div>
+          <div class="proj-meta"><span class="proj-tag">UI/UX Design</span><button class="details-btn">Details &#8594;</button></div>
         </div>
       </div>
+
+      <!-- PROJECT 3 -->
       <div class="proj-card rv" data-project="p3">
-        <div class="proj-thumb th3">BookStore Web</div>
+        <div class="proj-thumb th3">
+          <div class="mock-win">
+            <div class="mock-bar">
+              <div class="mock-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+              <span>bookstore.local/catalog</span>
+              <span class="mock-pill ok">Cart (2)</span>
+            </div>
+            <div class="bs-body">
+              <div class="bs-search"><span>Cari judul buku atau ISBN...</span><span>Filter &#9662;</span></div>
+              <div class="bs-cards">
+                <div class="bs-book">
+                  <div>
+                    <div class="bs-cover" style="background:linear-gradient(135deg,#0f766e,#115e59)">NET</div>
+                    <div class="bs-name">Jaringan Komputer</div>
+                  </div>
+                  <div class="bs-foot"><span class="bs-stock">Stok 12</span><span class="bs-buy">Beli</span></div>
+                </div>
+                <div class="bs-book">
+                  <div>
+                    <div class="bs-cover" style="background:linear-gradient(135deg,#4338ca,#312e81)">SEC</div>
+                    <div class="bs-name">Cyber Security</div>
+                  </div>
+                  <div class="bs-foot"><span class="bs-stock">Stok 7</span><span class="bs-buy">Beli</span></div>
+                </div>
+                <div class="bs-book">
+                  <div>
+                    <div class="bs-cover" style="background:linear-gradient(135deg,#15803d,#14532d)">WEB</div>
+                    <div class="bs-name">Clean Code</div>
+                  </div>
+                  <div class="bs-foot"><span class="bs-stock">Stok 5</span><span class="bs-buy">Beli</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="proj-body">
           <div class="proj-title">Website Cek Ketersediaan &amp; Pembelian Buku</div>
           <div class="proj-desc">Proyek PKPL — aplikasi web untuk mengecek stok dan membeli buku online dengan arsitektur sederhana namun terstruktur.</div>
+          <div class="proj-chips">
+            <span class="proj-chip">HTML / CSS</span><span class="proj-chip">JavaScript</span><span class="proj-chip">Java</span>
+          </div>
           <div class="proj-meta"><span class="proj-tag">Web App</span><button class="details-btn">Details &#8594;</button></div>
         </div>
       </div>
+
+      <!-- PROJECT 4 -->
       <div class="proj-card rv" data-project="p4">
-        <div class="proj-thumb th4">Catering App</div>
+        <div class="proj-thumb th4">
+          <div class="mock-phone">
+            <div>
+              <div class="ph-top"><span>09:41</span><span class="ph-notch"></span><span>5G</span></div>
+              <div class="ph-head">CateringKu <span>Open</span></div>
+              <div class="ph-list">
+                <div class="ph-row">
+                  <div><b>Paket Bento A</b><small>Rp 25.000 / box</small></div>
+                  <span class="ph-add">+ Add</span>
+                </div>
+                <div class="ph-row">
+                  <div><b>Nasi Box Spesial</b><small>Rp 30.000 / box</small></div>
+                  <span class="ph-add">+ Add</span>
+                </div>
+              </div>
+            </div>
+            <div class="ph-nav"><b>Home</b><span>Menu</span><span>Order</span></div>
+          </div>
+        </div>
         <div class="proj-body">
           <div class="proj-title">Aplikasi Catering Android</div>
           <div class="proj-desc">Aplikasi mobile pemesanan catering berbasis Android Studio — latihan pengembangan aplikasi native dari nol.</div>
-          <div class="proj-meta"><span class="proj-tag">Android</span><button class="details-btn">Details &#8594;</button></div>
+          <div class="proj-chips">
+            <span class="proj-chip">Android Studio</span><span class="proj-chip">Java</span><span class="proj-chip">SQLite</span>
+          </div>
+          <div class="proj-meta"><span class="proj-tag">Mobile App</span><button class="details-btn">Details &#8594;</button></div>
         </div>
       </div>
     </div>
@@ -563,7 +840,7 @@ footer{
       <div class="cert-card" data-img="sertifikat/FUTSAL FKM.png" data-title="Peserta Turnamen Futsal, Gebyar FKM UAD 2026">
         <div class="cert-thumb"><img src="sertifikat/FUTSAL FKM.png" alt="Sertifikat Peserta Turnamen Futsal, Gebyar FKM UAD 2026" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="cert-zoom">&#8599; Lihat</span></div>
         <div class="cert-org">Fakultas Kesehatan Masyarakat UAD</div>
-        <div class="cert-name">Peserta Turnamen Futsal, Gebyar FKM UAD 2026	</div>
+        <div class="cert-name">Peserta Turnamen Futsal, Gebyar FKM UAD 2026</div>
         <div class="cert-year">2026</div>
       </div>
       <div class="cert-card" data-img="sertifikat/MENARIK.jpeg" data-title="Staff Konsumsi, Menjalin Keakraban Informatika (MENARIK) Season 3">
@@ -583,19 +860,132 @@ footer{
 
 <!-- TECH STACK -->
   <div class="pane" id="pane-stack">
+    <div class="stack-filters" role="group" aria-label="Filter Tech Stack">
+      <button type="button" class="stack-filter active" data-cat="all">All (12)</button>
+      <button type="button" class="stack-filter" data-cat="netsec">Networking &amp; Security</button>
+      <button type="button" class="stack-filter" data-cat="dev">Programming &amp; Web</button>
+      <button type="button" class="stack-filter" data-cat="tools">Tools &amp; OS</button>
+    </div>
     <div class="stack-grid">
-      <div class="stack-item"><div class="stack-ico" style="background:#0b3d91">PT</div><div class="stack-name">Packet Tracer</div><div class="stack-cat">Networking</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#1a659e">Ws</div><div class="stack-name">Wireshark</div><div class="stack-cat">Networking</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#004578">Nm</div><div class="stack-name">Nmap</div><div class="stack-cat">Security</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#2a4d8f">Kali</div><div class="stack-name">Kali Linux</div><div class="stack-cat">Security</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#5b21b6">ZAP</div><div class="stack-name">OWASP ZAP</div><div class="stack-cat">Security</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#b07219">Jv</div><div class="stack-name">Java</div><div class="stack-cat">Programming</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#c9a227">JS</div><div class="stack-name">JavaScript</div><div class="stack-cat">Programming</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#e34f26">H5</div><div class="stack-name">HTML</div><div class="stack-cat">Web</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#1572b6">C3</div><div class="stack-name">CSS</div><div class="stack-cat">Web</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#a259ff">Fg</div><div class="stack-name">Figma</div><div class="stack-cat">Design</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#333">Git</div><div class="stack-name">Git / GitHub</div><div class="stack-cat">Tools</div></div>
-      <div class="stack-item"><div class="stack-ico" style="background:#0f766e">Ln</div><div class="stack-name">Linux &amp; Windows</div><div class="stack-cat">OS</div></div>
+      <div class="stack-item" data-group="netsec" style="--glow:rgba(56,189,248,.28)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg>
+          </div>
+          <span class="stack-cat">Networking</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Packet Tracer</div><div class="stack-note">Simulasi topologi, VLAN, subnetting &amp; routing.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="netsec" style="--glow:rgba(34,211,238,.26)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#155e75,#0891b2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-6 8-10 13-11-1.5 4.5-1 8 5 11"/><path d="M2 19h20"/></svg>
+          </div>
+          <span class="stack-cat">Networking</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Wireshark</div><div class="stack-note">Inspeksi paket &amp; analisis lalu lintas jaringan.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="netsec" style="--glow:rgba(59,130,246,.28)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          </div>
+          <span class="stack-cat">Security</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Nmap</div><div class="stack-note">Host discovery, port scanning &amp; service audit.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="netsec" style="--glow:rgba(99,102,241,.28)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#1e1b4b,#4338ca)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 10 3 2.5-3 2.5M12.5 15h4"/></svg>
+          </div>
+          <span class="stack-cat">Security</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Kali Linux</div><div class="stack-note">Lingkungan Linux untuk praktik keamanan siber.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="netsec" style="--glow:rgba(167,139,250,.3)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.5c0 4.8 3.4 8.2 8 9.5 4.6-1.3 8-4.7 8-9.5V6.5L12 3Z"/><path d="M13 8.5 9.8 13h3.2l-1 3.5 3.2-4.5H12l1-3.5Z"/></svg>
+          </div>
+          <span class="stack-cat">Security</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">OWASP ZAP</div><div class="stack-note">Pengujian kerentanan aplikasi web secara etis.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="dev" style="--glow:rgba(245,158,11,.26)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#78350f,#d97706)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h11v4a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-4Z"/><path d="M16 12h2a2 2 0 0 1 0 4h-2M8 7c0-1.5 1.5-2 1.5-3.5M12 7c0-1.5 1.5-2 1.5-3.5"/></svg>
+          </div>
+          <span class="stack-cat">Programming</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Java</div><div class="stack-note">Pemrograman OOP &amp; aplikasi Android Studio.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="dev" style="--glow:rgba(234,179,8,.26)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#854d0e,#eab308)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 10v5a2 2 0 0 1-2 2h-.5M17 11.5a1.8 1.8 0 0 0-3.2-.8c-.5.9.2 1.7 1.6 2.1 1.4.4 2 1.2 1.5 2.2a1.9 1.9 0 0 1-3.4.3"/></svg>
+          </div>
+          <span class="stack-cat">Programming</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">JavaScript</div><div class="stack-note">Logika interaktif web, DOM &amp; integrasi API.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="dev" style="--glow:rgba(239,68,68,.26)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#9a3412,#ea580c)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>
+          </div>
+          <span class="stack-cat">Web</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">HTML</div><div class="stack-note">Struktur semantik &amp; aksesibilitas halaman web.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="dev" style="--glow:rgba(56,189,248,.26)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#075985,#0ea5e9)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>
+          </div>
+          <span class="stack-cat">Web</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">CSS</div><div class="stack-note">Layout Grid/Flexbox responsif &amp; animasi UI.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="tools" style="--glow:rgba(192,132,252,.28)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#581c87,#9333ea)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v5H9a2.5 2.5 0 0 1 0-5ZM12 4h3a2.5 2.5 0 0 1 0 5h-3V4ZM9 9.5h3v5H9a2.5 2.5 0 0 1 0-5ZM9 14.5h3V17a2.5 2.5 0 1 1-3-2.5Z"/><circle cx="14.5" cy="12" r="2.5"/></svg>
+          </div>
+          <span class="stack-cat">Design</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Figma</div><div class="stack-note">Wireframe, design system &amp; prototype UI/UX.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="tools" style="--glow:rgba(161,161,170,.24)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#27272a,#52525b)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="9" r="2.2"/><path d="M7 8.2v7.6M17 11.2c0 3-3 4.3-10 4.3"/></svg>
+          </div>
+          <span class="stack-cat">Tools</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Git / GitHub</div><div class="stack-note">Version control, branching &amp; kolaborasi kode.</div></div>
+      </div>
+
+      <div class="stack-item" data-group="tools" style="--glow:rgba(20,184,166,.26)">
+        <div class="stack-top">
+          <div class="stack-ico" style="background:linear-gradient(135deg,#115e59,#0d9488)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <span class="stack-cat">OS</span>
+        </div>
+        <div class="stack-info"><div class="stack-name">Linux &amp; Windows</div><div class="stack-note">Administrasi sistem, CLI &amp; troubleshooting.</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -630,34 +1020,41 @@ footer{
 <section id="contact">
   <div class="section-head rv">
     <h2>Contact Me</h2>
-    <p>Have something in mind? Send a message and let's connect.</p>
+    <p>Tertarik berkolaborasi, berdiskusi, atau menawarkan kesempatan magang? Kirim pesan langsung.</p>
   </div>
   <div class="contact-grid">
     <div class="panel rv">
-      <h3>Hubungi Saya</h3>
-      <p>Feel free to reach out if you want to collaborate, discuss ideas, or simply say hello.</p>
+      <h3>Kirim Pesan</h3>
+      <p>Isi formulir di bawah ini untuk menghubungi saya secara langsung melalui email.</p>
       <form id="msgForm">
-        <div class="field"><span class="fi">&#9786;</span><input type="text" placeholder="Your Name" required></div>
-        <div class="field"><span class="fi">&#9993;</span><input type="email" placeholder="Your Email" required></div>
-        <div class="field"><span class="fi">&#10077;</span><textarea placeholder="Your Message" required></textarea></div>
-        <button class="btn btn-solid send-btn" type="submit">&#8599;&nbsp; Send Message</button>
+        <div class="field"><span class="fi">&#9786;</span><input id="msgName" name="name" type="text" placeholder="Nama Anda" required></div>
+        <div class="field"><span class="fi">&#9993;</span><input id="msgEmail" name="email" type="email" placeholder="Email Anda" required></div>
+        <div class="field"><span class="fi">&#10077;</span><textarea id="msgText" name="message" placeholder="Pesan Anda" required></textarea></div>
+        <button class="btn btn-solid send-btn" id="msgSubmit" type="submit">&#8599;&nbsp; Send Message</button>
       </form>
+      <p class="form-hint" id="formHint">Atau hubungi langsung ke <b>haryansyah290@gmail.com</b>.</p>
+    </div>
+    <div class="panel connect-panel rv">
+      <div>
+        <div class="status-pill"><span class="status-dot"></span> Open to Internship &amp; Freelance</div>
+        <h3>Connect With Me</h3>
+        <p>Terhubung melalui platform berikut atau salin alamat email saya secara langsung.</p>
+        <div class="info-list">
+          <div class="info-row">
+            <span>Email: <b id="myEmail">haryansyah290@gmail.com</b></span>
+            <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+          </div>
+          <div class="info-row">
+            <span>Institusi: <b>Informatika — Universitas Ahmad Dahlan</b></span>
+          </div>
+        </div>
+      </div>
       <div class="social-grid">
-        <a class="social" href="https://www.linkedin.com/in/haryansyah-dwi-nugroho-8a547638b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.52V23H.24V8.25zM8.34 8.25h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23H8.34V8.25z"/></svg><span><b>LinkedIn</b><small>@haryansyah</small></span></a>
-        <a class="social" href="https://instagram.com/hdnugroho15_?srtk=bHhsNmo1MHBxcTY1" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><span><b>Instagram</b><small>@haryansyah</small></span></a>
-        <a class="social" href="https://github.com/Haryansyah15" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg><span><b>GitHub</b><small>@haryansyah</small></span></a>
+        <a class="social" href="https://www.linkedin.com/in/haryansyah-dwi-nugroho-8a547638b" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.52V23H.24V8.25zM8.34 8.25h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23H8.34V8.25z"/></svg><span><b>LinkedIn</b><small>Haryansyah Dwi Nugroho</small></span></a>
+        <a class="social" href="https://instagram.com/hdnugroho15_" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><span><b>Instagram</b><small>@hdnugroho15_</small></span></a>
+        <a class="social" href="https://github.com/Haryansyah15" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg><span><b>GitHub</b><small>@Haryansyah15</small></span></a>
         <a class="social" href="mailto:haryansyah290@gmail.com"><svg viewBox="0 0 24 24"><path d="M24 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 18.5v-13A2.5 2.5 0 0 1 2.5 3h19A2.5 2.5 0 0 1 24 5.5zm-2.4-.5L12 12 2.4 5h19.2zM2 7l8.5 6.3a2.5 2.5 0 0 0 3 0L22 7v11.5a.5.5 0 0 1-.5.5h-19a.5.5 0 0 1-.5-.5V7z"/></svg><span><b>Email</b><small>haryansyah290@gmail.com</small></span></a>
       </div>
-    </div>
-    <div class="panel rv">
-      <h3>Comments</h3>
-      <p>Leave your thoughts here</p>
-      <form id="cmtForm">
-        <input class="cmt-input" id="cmtName" type="text" placeholder="Your Name" required>
-        <textarea class="cmt-input" id="cmtText" placeholder="Your Comment" required></textarea>
-        <button class="btn btn-solid send-btn" type="submit">Post Comment</button>
-      </form>
-      <div class="cmt-list" id="cmtList"></div>
     </div>
   </div>
 </section>
@@ -669,18 +1066,40 @@ footer{
 <script>
 /* ================= PRELOADER ================= */
 (function(){
-  const txt = "Welcome to my\nPortfolio Website";
+  const pre = document.getElementById('preloader');
   const el = document.getElementById('typePre');
+  const txt = "Welcome to my\nPortfolio Website";
+  let done = false;
+
+  function finish(instant){
+    if(done) return;
+    done = true;
+    try{ sessionStorage.setItem('hd_preloaded', '1'); }catch(e){}
+    if(instant){ pre.style.display = 'none'; }
+    else { pre.classList.add('hide'); }
+    document.body.classList.add('ready');
+  }
+
+  let visited = false;
+  try{ visited = sessionStorage.getItem('hd_preloaded') === '1'; }catch(e){}
+  if(visited){
+    finish(true);
+    return;
+  }
+
   let i = 0;
   function tick(){
+    if(done) return;
     if(i <= txt.length){
       el.innerHTML = txt.slice(0,i).replace(/\n/g,'<br>');
       i++;
-      setTimeout(tick, 65);
+      setTimeout(tick, 35);
     } else {
-      setTimeout(()=>document.getElementById('preloader').classList.add('hide'), 900);
+      setTimeout(()=>finish(false), 400);
     }
   }
+  pre.addEventListener('click', ()=>finish(false));
+  setTimeout(()=>finish(false), 2600);
   tick();
 })();
 
@@ -820,21 +1239,37 @@ tabs.forEach((t,i)=>t.addEventListener('click',()=>{
   document.getElementById('pane-'+t.dataset.pane).classList.add('show');
 }));
 
+/* ================= STACK FILTER ================= */
+const stackFilters = document.querySelectorAll('.stack-filter');
+const stackItems = document.querySelectorAll('.stack-item');
+stackFilters.forEach(btn=>btn.addEventListener('click',()=>{
+  stackFilters.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cat = btn.dataset.cat;
+  stackItems.forEach(item=>{
+    item.classList.toggle('hidden', cat !== 'all' && item.dataset.group !== cat);
+  });
+}));
+
 /* ================= PROJECT DETAIL ================= */
 const projects = {
-  p1:{title:"Simulasi Topologi Jaringan", grad:"linear-gradient(135deg,#164e63,#0a0a0a)",
+  p1:{title:"Simulasi Topologi Jaringan", grad:"radial-gradient(circle at 25% 20%,rgba(14,116,144,.42),#0c0d11 75%)",
+      badges:["Networking","Praktikum Jarkom"],
       desc:"Praktikum Komunikasi Data dan Jaringan Komputer — mengonfigurasi dan mensimulasikan topologi jaringan menggunakan Cisco Packet Tracer. Mencakup perencanaan IP addressing dan subnetting, konfigurasi routing statis & dinamis, VLAN dan trunking, serta verifikasi konektivitas end-to-end antar perangkat.",
       features:["Perancangan topologi star & mesh multi-segmen","Konfigurasi router, switch, dan end devices","Subnetting VLSM dan IP addressing plan","Pengujian konektivitas dengan ping & traceroute","Troubleshooting menggunakan simulasi packet"],
       tech:["Cisco Packet Tracer","IP Addressing","Subnetting","Routing & Switching"]},
-  p2:{title:"Desain UI/UX Villa Vanresink", grad:"linear-gradient(135deg,#4c1d95,#0a0a0a)",
+  p2:{title:"Desain UI/UX Villa Vanresink", grad:"radial-gradient(circle at 75% 20%,rgba(109,40,217,.42),#0c0d11 75%)",
+      badges:["UI/UX Design","Proyek MPTI"],
       desc:"Proyek Metode Pengembangan Teknologi Informasi (MPTI) — perancangan antarmuka website villa dengan pendekatan user-centered design. Dimulai dari riset kebutuhan pengguna, wireframe, hingga high-fidelity prototype yang siap diimplementasikan.",
       features:["User flow & wireframe reservasi villa","High-fidelity prototype di Figma","Design system dengan konsistensi tipografi & warna","Prototype interaktif untuk usability testing"],
       tech:["Figma","UI/UX Design","Prototyping","Design System"]},
-  p3:{title:"Website Cek Ketersediaan & Pembelian Buku", grad:"linear-gradient(135deg,#14532d,#0a0a0a)",
+  p3:{title:"Website Cek Ketersediaan & Pembelian Buku", grad:"radial-gradient(circle at 25% 80%,rgba(21,128,61,.38),#0c0d11 75%)",
+      badges:["Web Application","Proyek PKPL"],
       desc:"Proyek PKPL — aplikasi web yang memungkinkan pengguna mengecek ketersediaan stok buku dan melakukan pemesanan secara online. Dibangun dengan perhatian pada struktur kode yang rapi dan alur pengguna yang sederhana.",
       features:["Pencarian dan filter katalog buku","Cek ketersediaan stok real-time","Keranjang & alur pemesanan sederhana","Halaman admin untuk kelola data buku"],
       tech:["HTML","CSS","JavaScript","Java","Git/GitHub"]},
-  p4:{title:"Aplikasi Catering Android", grad:"linear-gradient(135deg,#7c2d12,#0a0a0a)",
+  p4:{title:"Aplikasi Catering Android", grad:"radial-gradient(circle at 75% 25%,rgba(194,65,12,.4),#0c0d11 75%)",
+      badges:["Android Native","Pemrograman Mobile"],
       desc:"Proyek Pemrograman Mobile — aplikasi pemesanan catering berbasis Android yang dikembangkan di Android Studio. Latihan membangun aplikasi native dengan manajemen state, navigasi antar-halaman, dan interaksi dengan data lokal.",
       features:["Katalog menu catering dengan gambar","Keranjang pesanan & ringkasan pemesanan","Form pemesanan dengan validasi input","Navigasi multi-halaman (Activity/Fragment)"],
       tech:["Android Studio","Java","XML Layout","SQLite"]}
@@ -845,11 +1280,12 @@ document.querySelectorAll('.proj-card').forEach(card=>{
     const p = projects[card.dataset.project];
     document.getElementById('ovTitle').textContent = p.title;
     document.getElementById('ovDesc').textContent = p.desc;
+    document.getElementById('ovChips').innerHTML = p.badges.map(b=>'<span class="chip">'+b+'</span>').join('');
     document.getElementById('ovFeatures').innerHTML = p.features.map(f=>'<li>'+f+'</li>').join('');
     document.getElementById('ovTech').innerHTML = p.tech.map(t=>'<span class="chip">'+t+'</span>').join('');
     const vis = document.getElementById('ovVisual');
     vis.style.background = p.grad;
-    vis.textContent = p.title;
+    vis.innerHTML = card.querySelector('.proj-thumb').innerHTML;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   });
@@ -858,56 +1294,99 @@ document.getElementById('ovClose').addEventListener('click', closeOv);
 overlay.addEventListener('click', e=>{ if(e.target===overlay) closeOv(); });
 function closeOv(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
 
-/* ================= COMMENTS (localStorage) ================= */
-const CKEY = 'haryan_comments';
-const seed = [
-  {name:"Haryansyah D N", text:"Terima kasih sudah mampir — silakan tinggalkan pesan ya!", pinned:true},
-  {name:"rifqi", text:"keren desainnya"},
-  {name:"kyy", text:"hi!"},
-  {name:"kyy", text:"hii"}
-];
-function getCmts(){
-  try{ return JSON.parse(localStorage.getItem(CKEY)) || seed; }
-  catch(e){ return seed; }
-}
-function renderCmts(){
-  const list = document.getElementById('cmtList');
-  const cmts = getCmts().slice().reverse();
-  const colors = ['#0e7490','#6d28d9','#b45309','#15803d','#be123c','#1d4ed8'];
-  list.innerHTML = cmts.map((c,i)=>{
-    const col = colors[(c.name.charCodeAt(0)+i)%colors.length];
-    return '<div class="cmt'+(c.pinned?' pinned':'')+'">'+
-      '<div class="cmt-ava" style="background:'+col+'">'+c.name.charAt(0).toUpperCase()+'</div>'+
-      '<div><div class="cmt-name">'+esc(c.name)+
-      (c.pinned?' <span class="pin-badge">&#9873; PINNED</span>':'')+
-      '</div><div class="cmt-text">'+esc(c.text)+'</div></div></div>';
-  }).join('');
-}
-function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-renderCmts();
-document.getElementById('cmtForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const n = document.getElementById('cmtName').value.trim();
-  const t = document.getElementById('cmtText').value.trim();
-  if(!n||!t) return;
-  const cmts = getCmts(); cmts.push({name:n,text:t});
-  try{ localStorage.setItem(CKEY, JSON.stringify(cmts)); }catch(err){}
-  renderCmts();
-  e.target.reset();
-  toast('Komentar berhasil diposting!');
-});
+/* ================= CONTACT FORM + COPY EMAIL + TOAST ================= */
+/*
+ * Untuk mengirim pesan langsung tanpa membuka aplikasi email:
+ * 1. Web3Forms (gratis): daftar di https://web3forms.com lalu isi web3formsKey.
+ * 2. Atau Formspree (gratis): buat form di https://formspree.io lalu isi formspreeUrl.
+ * Jika keduanya kosong, form otomatis menggunakan fallback mailto: ke haryansyah290@gmail.com.
+ */
+const FORM_CONFIG = {
+  provider: 'web3forms', // 'web3forms' atau 'formspree'
+  web3formsKey: '8d5cda69-6d01-4b39-9277-891da521b071',
+  formspreeUrl: ''       // contoh: 'https://formspree.io/f/xxxxxxxx'
+};
+const TARGET_EMAIL = 'haryansyah290@gmail.com';
 
-/* ================= CONTACT FORM + TOAST ================= */
+let toastTimer;
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2600);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
 }
-document.getElementById('msgForm').addEventListener('submit',e=>{
+
+document.getElementById('copyEmailBtn').addEventListener('click', async ()=>{
+  try{
+    await navigator.clipboard.writeText(TARGET_EMAIL);
+    toast('Email disalin: ' + TARGET_EMAIL);
+  }catch(err){
+    toast('Salin manual: ' + TARGET_EMAIL);
+  }
+});
+
+document.getElementById('msgForm').addEventListener('submit', async e=>{
   e.preventDefault();
-  e.target.reset();
-  toast('Terima kasih! Pesan Anda terkirim.');
+  const form = e.target;
+  const btn = document.getElementById('msgSubmit');
+  const name = document.getElementById('msgName').value.trim();
+  const email = document.getElementById('msgEmail').value.trim();
+  const message = document.getElementById('msgText').value.trim();
+  if(!name || !email || !message) return;
+
+  const hasWeb3 = FORM_CONFIG.provider === 'web3forms' && FORM_CONFIG.web3formsKey.trim() !== '';
+  const hasFormspree = FORM_CONFIG.provider === 'formspree' && FORM_CONFIG.formspreeUrl.trim() !== '';
+
+  if(!hasWeb3 && !hasFormspree){
+    const subject = encodeURIComponent('Portfolio Contact from ' + name);
+    const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+    window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+    toast('Membuka aplikasi email untuk mengirim ke ' + TARGET_EMAIL);
+    return;
+  }
+
+  const origHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = 'Mengirim...';
+
+  try{
+    let ok = false;
+    if(hasWeb3){
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          access_key: FORM_CONFIG.web3formsKey.trim(),
+          subject: 'Pesan Portofolio dari ' + name,
+          from_name: name,
+          email: email,
+          message: message
+        })
+      });
+      const data = await res.json();
+      ok = res.ok && data.success;
+    } else if(hasFormspree){
+      const res = await fetch(FORM_CONFIG.formspreeUrl.trim(), {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({ name, email, message })
+      });
+      ok = res.ok;
+    }
+
+    if(ok){
+      form.reset();
+      toast('Terima kasih! Pesan Anda berhasil terkirim.');
+    } else {
+      throw new Error('Submit gagal');
+    }
+  }catch(err){
+    toast('Gagal mengirim via form. Silakan kirim ke ' + TARGET_EMAIL);
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = origHtml;
+  }
 });
 
 /* ================= CERTIFICATE LIGHTBOX ================= */

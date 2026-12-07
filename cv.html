@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CV Haryansyah Dwi Nugroho — Mahasiswa S1 Informatika UAD, IT Infrastructure, Networking & Cybersecurity Enthusiast.">
+<title>CV — Haryansyah Dwi Nugroho</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page-bg:#08080a;
+  --toolbar-panel:#141418;
+  --toolbar-line:rgba(255,255,255,.12);
+  --obsidian:#0b0b10;
+  --obsidian-2:#151520;
+  --cyan:#7dd3fc;
+  --cyan-deep:#0369a1;
+  --violet:#a78bfa;
+  --violet-deep:#6d28d9;
+  --violet-soft:#f5f3ff;
+  --violet-line:#ddd6fe;
+  --ink:#111118;
+  --body:#3f3f46;
+  --muted:#71717a;
+  --border:#e4e4e7;
+  --sidebar-bg:#f8f8fb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--page-bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.5;
+  padding:26px 16px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* TOOLBAR */
+.toolbar{
+  max-width:860px;
+  margin:0 auto 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.tool-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:10px;
+  font-size:.83rem;
+  font-weight:500;
+  text-decoration:none;
+  cursor:pointer;
+  border:1px solid var(--toolbar-line);
+  transition:.25s;
+}
+.tool-back{background:var(--toolbar-panel);color:#e4e4e7}
+.tool-back:hover{border-color:var(--cyan);color:var(--cyan)}
+.tool-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tool-hint{font-size:.76rem;color:#a1a1aa}
+.tool-print{
+  background:linear-gradient(120deg,var(--cyan),var(--violet));
+  color:#09090b;
+  border-color:transparent;
+  font-weight:700;
+}
+.tool-print:hover{opacity:.92;transform:translateY(-1px)}
+
+/* SHEET A4 */
+.sheet{
+  max-width:860px;
+  margin:0 auto;
+  background:#ffffff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 28px 90px rgba(0,0,0,.65);
+}
+
+/* HEADER BANNER (OBSIDIAN + CYBER GRID + CYAN/VIOLET GLOW) */
+.cv-header{
+  position:relative;
+  background:
+    radial-gradient(circle at 88% 18%,rgba(167,139,250,.22),transparent 42%),
+    radial-gradient(circle at 12% 85%,rgba(125,211,252,.16),transparent 45%),
+    linear-gradient(135deg,var(--obsidian) 0%,var(--obsidian-2) 100%);
+  color:#ffffff;
+  padding:26px 34px 24px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  overflow:hidden;
+}
+.cv-header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:26px 26px;
+  pointer-events:none;
+}
+.cv-header::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:3.5px;
+  background:linear-gradient(90deg,var(--cyan) 0%,var(--violet) 55%,#f472b6 100%);
+}
+.photo-ring{
+  position:relative;
+  z-index:1;
+  padding:3px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  flex-shrink:0;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+}
+.cv-photo{
+  display:block;
+  width:84px;
+  height:84px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:top;
+  border:2px solid var(--obsidian);
+}
+.cv-head-info{
+  position:relative;
+  z-index:1;
+  flex:1;
+  min-width:0;
+}
+.head-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.cv-name{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1.72rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.15;
+  color:#ffffff;
+}
+.cv-badge{
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  background:rgba(125,211,252,.1);
+  border:1px solid rgba(125,211,252,.35);
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.cv-role{
+  font-size:.9rem;
+  font-weight:600;
+  color:#d8b4fe;
+  margin-top:4px;
+}
+.cv-contacts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,max-content));
+  gap:6px 24px;
+  margin-top:12px;
+  font-size:.75rem;
+  color:#d4d4d8;
+}
+.contact-item{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#d4d4d8;
+  text-decoration:none;
+}
+.contact-item:hover{color:#ffffff;text-decoration:underline}
+.contact-item svg{
+  width:13px;
+  height:13px;
+  fill:var(--cyan);
+  flex-shrink:0;
+}
+
+/* BODY 2 KOLOM */
+.cv-body{
+  display:grid;
+  grid-template-columns:1.58fr 1fr;
+}
+.main-col{
+  padding:24px 28px 26px 34px;
+}
+.side-col{
+  background:var(--sidebar-bg);
+  border-left:1px solid var(--border);
+  padding:24px 26px 26px;
+}
+
+/* SECTION HEADINGS */
+.sec{margin-bottom:20px}
+.sec:last-child{margin-bottom:0}
+.sec-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-bottom:6px;
+  border-bottom:1.5px solid var(--border);
+  margin-bottom:11px;
+}
+.sec-title::before{
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:3px;
+  background:linear-gradient(135deg,#0284c7,var(--violet-deep));
+  flex-shrink:0;
+}
+
+/* PROFIL */
+.summary{
+  position:relative;
+  font-size:.82rem;
+  color:var(--body);
+  line-height:1.62;
+  background:linear-gradient(135deg,#f8fafc,#f5f3ff);
+  padding:11px 14px 11px 16px;
+  border-radius:0 10px 10px 0;
+  border:1px solid #ede9fe;
+  border-left:none;
+}
+.summary::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:3.5px;
+  background:linear-gradient(180deg,#0284c7,var(--violet-deep));
+}
+
+/* PROYEK */
+.proj-item{
+  position:relative;
+  padding-left:14px;
+  padding-bottom:13px;
+  margin-bottom:13px;
+  border-left:2px solid #e4e4e7;
+}
+.proj-item::before{
+  content:"";
+  position:absolute;
+  left:-5px;
+  top:5px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--violet-deep);
+  border:2px solid #ffffff;
+  box-shadow:0 0 0 1px var(--violet-line);
+}
+.proj-item:last-child{
+  padding-bottom:0;
+  margin-bottom:0;
+}
+.proj-head{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.proj-num{
+  font-family:'Syne',sans-serif;
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--violet-deep);
+}
+.proj-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.89rem;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.3;
+}
+.proj-sub{
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--cyan-deep);
+  margin-top:2px;
+}
+.bullets{
+  margin:5px 0 0 15px;
+  font-size:.785rem;
+  color:var(--body);
+  line-height:1.5;
+}
+.bullets li{margin-bottom:2.5px}
+.tech-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:7px;
+}
+.tech-pill{
+  font-size:.685rem;
+  font-weight:600;
+  color:#4c1d95;
+  background:var(--violet-soft);
+  border:1px solid var(--violet-line);
+  padding:2px 8px;
+  border-radius:5px;
+}
+
+/* SIDEBAR: PENDIDIKAN */
+.edu-card{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-top:3px solid var(--obsidian);
+  border-radius:8px;
+  padding:11px 12px;
+}
+.edu-school{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.edu-deg{
+  font-size:.79rem;
+  font-weight:600;
+  color:var(--violet-deep);
+  margin-top:2px;
+}
+.edu-period{
+  display:inline-block;
+  margin-top:6px;
+  font-size:.69rem;
+  font-weight:600;
+  color:#e4e4e7;
+  background:var(--obsidian);
+  padding:2px 9px;
+  border-radius:999px;
+}
+.edu-note{
+  font-size:.75rem;
+  color:var(--body);
+  margin-top:7px;
+  line-height:1.5;
+}
+
+/* SIDEBAR: KEAHLIAN */
+.skill-group{margin-bottom:10px}
+.skill-group:last-child{margin-bottom:0}
+.skill-cat{
+  font-size:.73rem;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:5px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.d-net{background:#0284c7}
+.d-sec{background:#7c3aed}
+.d-dev{background:#0d9488}
+.d-tool{background:#d97706}
+.skill-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.skill-tag{
+  font-size:.705rem;
+  color:var(--ink);
+  background:#ffffff;
+  border:1px solid var(--border);
+  padding:3px 8px;
+  border-radius:5px;
+  font-weight:500;
+}
+
+/* SIDEBAR: SERTIFIKAT & ORGANISASI */
+.cert-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.cert-list li{
+  display:grid;
+  grid-template-columns:46px 1fr;
+  gap:8px;
+  align-items:baseline;
+  font-size:.74rem;
+  line-height:1.4;
+}
+.cert-year{
+  font-size:.67rem;
+  font-weight:700;
+  color:#ffffff;
+  background:var(--obsidian-2);
+  padding:2px 5px;
+  border-radius:4px;
+  text-align:center;
+}
+.cert-name{color:var(--ink);font-weight:600}
+.cert-org{color:var(--muted);display:block;font-size:.705rem}
+
+@media(max-width:740px){
+  .cv-header{flex-direction:column;text-align:center;padding:24px 20px}
+  .head-top{justify-content:center}
+  .cv-contacts{grid-template-columns:1fr;justify-items:center}
+  .cv-body{grid-template-columns:1fr}
+  .main-col{padding:22px 20px}
+  .side-col{border-left:none;border-top:1px solid var(--border);padding:22px 20px}
+}
+
+@page{
+  size:A4;
+  margin:0;
+}
+@media print{
+  html,body{
+    background:#ffffff;
+    padding:0;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .toolbar{display:none!important}
+  .sheet{
+    max-width:none;
+    width:210mm;
+    min-height:297mm;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .cv-header{padding:20px 26px 18px}
+  .main-col{padding:18px 22px 20px 26px}
+  .side-col{padding:18px 22px 20px}
+  .proj-item,.edu-card,.skill-group{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="tool-btn tool-back" href="index.html">&#8592; Kembali ke Portofolio</a>
+  <div class="tool-right">
+    <span class="tool-hint">Aktifkan <b>Background graphics</b> &amp; pilih <b>Save as PDF</b></span>
+    <button type="button" class="tool-btn tool-print" onclick="window.print()">&#8681; Download / Print PDF</button>
+  </div>
+</div>
+
+<main class="sheet">
+  <header class="cv-header">
+    <div class="photo-ring">
+      <img class="cv-photo" src="foto.jpeg" alt="Foto Haryansyah Dwi Nugroho">
+    </div>
+    <div class="cv-head-info">
+      <div class="head-top">
+        <h1 class="cv-name">Haryansyah Dwi Nugroho</h1>
+        <span class="cv-badge">&#10022; Available for Internship</span>
+      </div>
+      <div class="cv-role">IT Infrastructure, Networking &amp; Cybersecurity Enthusiast</div>
+      <div class="cv-contacts">
+        <a class="contact-item" href="mailto:haryansyah290@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M24 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 18.5v-13A2.5 2.5 0 0 1 2.5 3h19A2.5 2.5 0 0 1 24 5.5zm-2.4-.5L12 12 2.4 5h19.2zM2 7l8.5 6.3a2.5 2.5 0 0 0 3 0L22 7v11.5a.5.5 0 0 1-.5.5h-19a.5.5 0 0 1-.5-.5V7z"/></svg>
+          <span>haryansyah290@gmail.com</span>
+        </a>
+        <a class="contact-item" href="https://github.com/Haryansyah15" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+          <span>github.com/Haryansyah15</span>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/haryansyah-dwi-nugroho-8a547638b" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.25h4.52V23H.24V8.25zM8.34 8.25h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.51v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23H8.34V8.25z"/></svg>
+          <span>linkedin.com/in/haryansyah-dwi-nugroho-8a547638b</span>
+        </a>
+        <a class="contact-item" href="https://hdnugroho.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm7.93 9h-3.95a15.3 15.3 0 0 0-1.38-5.02A8.03 8.03 0 0 1 19.93 11zM12 4.04c.83 1.2 1.48 2.9 1.86 4.96h-3.72c.38-2.06 1.03-3.76 1.86-4.96zM4.07 13h3.95a15.3 15.3 0 0 0 1.38 5.02A8.03 8.03 0 0 1 4.07 13zM8.02 11H4.07a8.03 8.03 0 0 1 5.33-5.02A15.3 15.3 0 0 0 8.02 11zM12 19.96c-.83-1.2-1.48-2.9-1.86-4.96h3.72c-.38 2.06-1.03 3.76-1.86 4.96zM14.11 13H9.89a13.4 13.4 0 0 1 0-2h4.22a13.4 13.4 0 0 1 0 2zm.49 5.02A15.3 15.3 0 0 0 15.98 13h3.95a8.03 8.03 0 0 1-5.33 5.02z"/></svg>
+          <span>hdnugroho.vercel.app</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="cv-body">
+    <div class="main-col">
+      <section class="sec">
+        <h2 class="sec-title">Profil Singkat</h2>
+        <p class="summary">
+          Mahasiswa S1 Informatika Universitas Ahmad Dahlan (semester 7) dengan ketertarikan kuat pada bidang IT Infrastructure, Networking, dan Cybersecurity. Memiliki dasar akademik dan praktik perkuliahan dalam jaringan komputer, sistem operasi, kriptografi, dan keamanan siber — serta siap mengaplikasikan dan mengembangkan kompetensi tersebut secara profesional melalui program magang maupun posisi entry-level.
+        </p>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">Proyek &amp; Praktikum</h2>
+
+        <div class="proj-item">
+          <div class="proj-head">
+            <span class="proj-num">01</span>
+            <div class="proj-title">Simulasi Topologi Jaringan</div>
+          </div>
+          <div class="proj-sub">Praktikum Komunikasi Data &amp; Jaringan Komputer</div>
+          <ul class="bullets">
+            <li>Merancang topologi jaringan star &amp; mesh multi-segmen serta perencanaan IP addressing dan VLSM subnetting.</li>
+            <li>Mengonfigurasi router, switch, routing statis &amp; dinamis, VLAN, dan trunking.</li>
+            <li>Memverifikasi konektivitas end-to-end (ping &amp; traceroute) serta troubleshooting simulasi paket.</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">Cisco Packet Tracer</span>
+            <span class="tech-pill">IP Addressing &amp; VLSM</span>
+            <span class="tech-pill">Routing &amp; Switching</span>
+            <span class="tech-pill">VLAN</span>
+          </div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-head">
+            <span class="proj-num">02</span>
+            <div class="proj-title">Website Cek Ketersediaan &amp; Pembelian Buku</div>
+          </div>
+          <div class="proj-sub">Proyek Mata Kuliah PKPL</div>
+          <ul class="bullets">
+            <li>Membangun fitur pencarian &amp; filter katalog buku, pengecekan stok, keranjang pemesanan, serta halaman admin pengelolaan data buku.</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">Git / GitHub</span>
+          </div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-head">
+            <span class="proj-num">03</span>
+            <div class="proj-title">Desain UI/UX Villa Vanresink</div>
+          </div>
+          <div class="proj-sub">Proyek Metode Pengembangan Teknologi Informasi (MPTI)</div>
+          <ul class="bullets">
+            <li>Menyusun user flow, wireframe alur reservasi, design system, hingga high-fidelity prototype interaktif untuk usability testing.</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">Figma</span>
+            <span class="tech-pill">UI/UX Design</span>
+            <span class="tech-pill">Design System</span>
+            <span class="tech-pill">Prototyping</span>
+          </div>
+        </div>
+
+        <div class="proj-item">
+          <div class="proj-head">
+            <span class="proj-num">04</span>
+            <div class="proj-title">Aplikasi Catering Android</div>
+          </div>
+          <div class="proj-sub">Proyek Pemrograman Mobile</div>
+          <ul class="bullets">
+            <li>Mengembangkan aplikasi pemesanan catering native dengan katalog menu, keranjang pesanan, validasi form, dan penyimpanan data lokal.</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">Android Studio</span>
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">XML Layout</span>
+            <span class="tech-pill">SQLite</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side-col">
+      <section class="sec">
+        <h2 class="sec-title">Pendidikan</h2>
+        <div class="edu-card">
+          <div class="edu-school">Universitas Ahmad Dahlan</div>
+          <div class="edu-deg">S1 Informatika</div>
+          <span class="edu-period">2023 &ndash; Sekarang &bull; Semester 7</span>
+          <p class="edu-note">Fokus pada Komunikasi Data &amp; Jaringan Komputer, Sistem Operasi, Kriptografi, Keamanan Siber, Web, dan Mobile.</p>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">Keahlian Teknis</h2>
+        <div class="skill-group">
+          <div class="skill-cat"><span class="dot d-net"></span> Networking</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Cisco Packet Tracer</span>
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">VLSM Subnetting</span>
+            <span class="skill-tag">Routing &amp; Switching</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat"><span class="dot d-sec"></span> Cybersecurity</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Nmap</span>
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">OWASP ZAP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat"><span class="dot d-dev"></span> Programming &amp; Web</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">SQLite</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat"><span class="dot d-tool"></span> Tools &amp; OS</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Android Studio</span>
+            <span class="skill-tag">Linux &amp; Windows</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">Organisasi &amp; Sertifikat</h2>
+        <ul class="cert-list">
+          <li><span class="cert-year">2026</span><div><span class="cert-name">Pelatihan Literasi Informasi (Mendeley)</span><span class="cert-org">Perpustakaan UAD</span></div></li>
+          <li><span class="cert-year">2026</span><div><span class="cert-name">Peserta Turnamen Futsal, Gebyar FKM</span><span class="cert-org">FKM UAD</span></div></li>
+          <li><span class="cert-year">2025</span><div><span class="cert-name">Young Entrepreneurs Leadership</span><span class="cert-org">IFBC Expo</span></div></li>
+          <li><span class="cert-year">2025</span><div><span class="cert-name">Seminar Lingkungan Hidup</span><span class="cert-org">GCC UAD</span></div></li>
+          <li><span class="cert-year">2024</span><div><span class="cert-name">Staff Konsumsi — MENARIK Season 3</span><span class="cert-org">HMIF UAD</span></div></li>
+          <li><span class="cert-year">2024</span><div><span class="cert-name">Pelatihan Soft Skills Tahap 1</span><span class="cert-org">Universitas Ahmad Dahlan</span></div></li>
+          <li><span class="cert-year">2024</span><div><span class="cert-name">Juara 3 PES — Informatics Week</span><span class="cert-org">HMIF UAD</span></div></li>
+          <li><span class="cert-year">23&ndash;24</span><div><span class="cert-name">Baitul Arqam &amp; P2K</span><span class="cert-org">Universitas Ahmad Dahlan</span></div></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+</body>
+</html>
